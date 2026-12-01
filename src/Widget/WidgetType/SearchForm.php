@@ -2,6 +2,7 @@
 
 namespace CultuurNet\ProjectAanvraag\Widget\WidgetType;
 
+use CultuurNet\ProjectAanvraag\Widget\AgeFilter\AgeFilterSelection;
 use CultuurNet\ProjectAanvraag\Widget\AlterSearchResultsQueryInterface;
 use CultuurNet\ProjectAanvraag\Widget\Event\SearchResultsQueryAlter;
 use CultuurNet\ProjectAanvraag\Widget\RegionService;
@@ -578,9 +579,10 @@ final class SearchForm extends WidgetTypeBase implements AlterSearchResultsQuery
 
                         if (isset($this->settings['fields'][$type]['group_filters']['filters'][$groupFilterKey])) {
                             $groupFilter = $this->settings['fields'][$type]['group_filters']['filters'][$groupFilterKey];
+                            $selectedQueries = [];
                             foreach ($selectedOptions as $selectedOption) {
                                 if (isset($groupFilter['options'][$selectedOption]) && !empty($groupFilter['options'][$selectedOption]['query'])) {
-                                    $advancedQuery[] = $groupFilter['options'][$selectedOption]['query'];
+                                    $selectedQueries[] = $groupFilter['options'][$selectedOption]['query'];
                                     $searchResultsActiveFilters[] = [
                                         'value' => $groupFilter['options'][$selectedOption]['query'],
                                         'label' => $groupFilter['options'][$selectedOption]['label'],
@@ -589,6 +591,12 @@ final class SearchForm extends WidgetTypeBase implements AlterSearchResultsQuery
 
                                     ];
                                 }
+                            }
+
+                            if (count($selectedQueries) === 1) {
+                                $advancedQuery[] = '(' . $selectedQueries[0] . ')';
+                            } elseif (count($selectedQueries) > 1) {
+                                $advancedQuery[] = '((' . implode(') OR (', $selectedQueries) . '))';
                             }
                         }
                     }
@@ -725,13 +733,15 @@ final class SearchForm extends WidgetTypeBase implements AlterSearchResultsQuery
             } elseif ($key === 'age' && $this->ageFilterEnabled()) {
                 $queries = [];
                 $labels = [];
-                foreach ($this->getSelectedNumbers($activeValue, self::AGE_FILTER_MIN_AGE, self::AGE_FILTER_MAX_AGE) as $age) {
+                $ages = $this->getSelectedNumbers($activeValue, self::AGE_FILTER_MIN_AGE, self::AGE_FILTER_MAX_AGE);
+                foreach ($ages as $age) {
                     $queries[] = 'typicalAgeRange:[' . $age . ' TO ' . $age . ']';
                     $labels[] = $this->formatAge($age, $preferredLanguage);
                 }
 
                 if (!empty($queries)) {
                     $advancedQuery[] = '(' . implode(' OR ', $queries) . ')';
+                    $searchResultsQueryAlter->setAgeFilter(AgeFilterSelection::fromAges($ages));
                     $searchResultsActiveFilters[] = [
                         'label' => implode(', ', $labels),
                         'name' => 'search-form[' . $this->id . '][age]',
@@ -743,13 +753,15 @@ final class SearchForm extends WidgetTypeBase implements AlterSearchResultsQuery
                 $labels = [];
                 $minBirthYear = $this->currentYear() - self::AGE_FILTER_MAX_AGE;
                 $maxBirthYear = $this->currentYear() - self::AGE_FILTER_MIN_AGE;
-                foreach ($this->getSelectedNumbers($activeValue, $minBirthYear, $maxBirthYear) as $birthYear) {
+                $birthYears = $this->getSelectedNumbers($activeValue, $minBirthYear, $maxBirthYear);
+                foreach ($birthYears as $birthYear) {
                     $queries[] = 'birthdateRange:[' . $birthYear . '-01-01 TO ' . $birthYear . '-12-31]';
                     $labels[] = $birthYear;
                 }
 
                 if (!empty($queries)) {
                     $advancedQuery[] = '(' . implode(' OR ', $queries) . ')';
+                    $searchResultsQueryAlter->setAgeFilter(AgeFilterSelection::fromBirthYears($birthYears));
                     $searchResultsActiveFilters[] = [
                         'label' => implode(', ', $labels),
                         'name' => 'search-form[' . $this->id . '][birth-year]',
