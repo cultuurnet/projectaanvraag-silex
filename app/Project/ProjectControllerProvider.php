@@ -6,6 +6,7 @@ use CultuurNet\ProjectAanvraag\Platform\PlatformClientInterface;
 use CultuurNet\ProjectAanvraag\Project\Controller\ImportProjectController;
 use CultuurNet\ProjectAanvraag\Project\Controller\OpenProjectController;
 use CultuurNet\ProjectAanvraag\Project\Controller\ProjectController;
+use CultuurNet\ProjectAanvraag\Sentry\UnusedRouteReporter;
 use Silex\Api\ControllerProviderInterface;
 use Silex\Application;
 use Silex\ControllerCollection;
@@ -43,16 +44,30 @@ class ProjectControllerProvider implements ControllerProviderInterface
 
         /* @var ControllerCollection $controllers */
         $controllers = $app['controllers_factory'];
-        $controllers->get('/', 'project_controller:getProjects');
+
+        // TODO: Routes with the UnusedRouteReporter are believed to be unused. Remove them during the Symfony
+        // migration if Sentry reports no calls.
+        $unusedRouteReporter = new UnusedRouteReporter();
+
+        $controllers->get('/', 'project_controller:getProjects')
+            ->before($unusedRouteReporter);
         $controllers->get('/{id}', 'project_controller:getProject');
-        $controllers->post('/', 'project_controller:createProject');
-        $controllers->delete('/{id}', 'project_controller:deleteProject');
-        $controllers->post('/{id}/request-activation', 'project_controller:requestActivation');
-        $controllers->get('/{id}/activate', 'project_controller:activateProject');
-        $controllers->get('/{id}/block', 'project_controller:blockProject');
-        $controllers->put('/{id}/content-filter', 'project_controller:updateContentFilter');
-        $controllers->get('/{id}/organisation', 'project_controller:getOrganisation');
-        $controllers->put('/{id}/organisation', 'project_controller:updateOrganisation');
+        $controllers->post('/', 'project_controller:createProject')
+            ->before($unusedRouteReporter);
+        $controllers->delete('/{id}', 'project_controller:deleteProject')
+            ->before($unusedRouteReporter);
+        $controllers->post('/{id}/request-activation', 'project_controller:requestActivation')
+            ->before($unusedRouteReporter);
+        $controllers->get('/{id}/activate', 'project_controller:activateProject')
+            ->before($unusedRouteReporter);
+        $controllers->get('/{id}/block', 'project_controller:blockProject')
+            ->before($unusedRouteReporter);
+        $controllers->put('/{id}/content-filter', 'project_controller:updateContentFilter')
+            ->before($unusedRouteReporter);
+        $controllers->get('/{id}/organisation', 'project_controller:getOrganisation')
+            ->before($unusedRouteReporter);
+        $controllers->put('/{id}/organisation', 'project_controller:updateOrganisation')
+            ->before($unusedRouteReporter);
 
         $controllers->post('/{uuid}', 'import_project_controller:importProject');
         $controllers->post('/{uuid}/', 'import_project_controller:importProject');
