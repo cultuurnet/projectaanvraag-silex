@@ -2,13 +2,28 @@ services:
     _defaults:
         autowire: true
         autoconfigure: true
+        bind:
+            bool $debug: '%kernel.debug%'
 
     App\:
         resource: '../src/'
         exclude:
             - '../src/Kernel.php'
             - '../src/Strangler/'
+            - '../src/Security/User.php'
 
     App\Controller\:
         resource: '../src/Controller/'
         tags: ['controller.service_arguments']
+
+    App\Cors\Cors:
+        arguments:
+            $allowedOrigins: '%legacy.cors.origins%'
+
+    App\Platform\PlatformClient:
+        arguments:
+            $platformClient: '@platform.client'
+
+    App\User\UserRoleStorage:
+        arguments:
+            $configFilePath: '%legacy.user_roles_path%'
