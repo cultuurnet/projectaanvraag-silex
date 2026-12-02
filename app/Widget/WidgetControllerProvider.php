@@ -2,6 +2,7 @@
 
 namespace CultuurNet\ProjectAanvraag\Widget;
 
+use CultuurNet\ProjectAanvraag\Sentry\UnusedRouteReporter;
 use CultuurNet\ProjectAanvraag\Widget\Controller\WidgetController;
 use Silex\Api\ControllerProviderInterface;
 use Silex\Application;
@@ -48,7 +49,10 @@ class WidgetControllerProvider implements ControllerProviderInterface
         $controllers->get('/autocomplete/regions/{searchString}', 'widget_controller:getRegionAutocompleteResult');
         $controllers->get('/autocomplete/regions/{searchString}/{language}', 'widget_controller:getRegionAutocompleteResult');
 
-        $controllers->get('/search', 'widget_controller:searchExample');
+        // TODO: Believed to be unused (and WidgetController::searchExample() does not exist). Remove during the
+        // Symfony migration if Sentry reports no calls.
+        $controllers->get('/search', 'widget_controller:searchExample')
+            ->before(new UnusedRouteReporter());
 
         return $controllers;
     }

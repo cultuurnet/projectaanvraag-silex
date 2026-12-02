@@ -70,7 +70,8 @@ class ProjectControllerProvider implements ControllerProviderInterface
             ->before($unusedRouteReporter);
 
         $controllers->post('/{uuid}', 'import_project_controller:importProject');
-        $controllers->post('/{uuid}/', 'import_project_controller:importProject');
+        $controllers->post('/{uuid}/', 'import_project_controller:importProject')
+            ->before($unusedRouteReporter);
         $controllers->get('/{uuid}/widget/', 'open_project_controller:openProject');
 
         return $controllers;

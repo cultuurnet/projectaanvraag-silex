@@ -3,6 +3,7 @@
 namespace CultuurNet\ProjectAanvraag\Coupon;
 
 use CultuurNet\ProjectAanvraag\Coupon\Controller\CouponController;
+use CultuurNet\ProjectAanvraag\Sentry\UnusedRouteReporter;
 use Silex\Api\ControllerProviderInterface;
 use Silex\Application;
 use Silex\ControllerCollection;
@@ -20,8 +21,12 @@ class CouponControllerProvider implements ControllerProviderInterface
 
         /* @var ControllerCollection $controllers */
         $controllers = $app['controllers_factory'];
-        $controllers->get('/', 'coupon_controller:importCoupons');
-        $controllers->post('/', 'coupon_controller:importCoupons');
+        // TODO: Believed to be unused. Remove during the Symfony migration if Sentry reports no calls.
+        $unusedRouteReporter = new UnusedRouteReporter();
+        $controllers->get('/', 'coupon_controller:importCoupons')
+            ->before($unusedRouteReporter);
+        $controllers->post('/', 'coupon_controller:importCoupons')
+            ->before($unusedRouteReporter);
 
         return $controllers;
     }

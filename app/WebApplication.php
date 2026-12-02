@@ -10,6 +10,7 @@ use CultuurNet\ProjectAanvraag\IntegrationType\IntegrationTypeControllerProvider
 use CultuurNet\ProjectAanvraag\Platform\PlatformClientInterface;
 use CultuurNet\ProjectAanvraag\Project\ProjectControllerProvider;
 use CultuurNet\ProjectAanvraag\Security\UiTIDSecurityServiceProvider;
+use CultuurNet\ProjectAanvraag\Sentry\UnusedRouteReporter;
 use CultuurNet\ProjectAanvraag\Voter\ImportVoter;
 use CultuurNet\ProjectAanvraag\Voter\ProjectVoter;
 use CultuurNet\ProjectAanvraag\Widget\WidgetAPIControllerProvider;
@@ -161,7 +162,11 @@ class WebApplication extends ApplicationBase
         $this->mount('coupons', new CouponControllerProvider());
 
         $this->mount('uitid', new UserControllerProvider());
-        $this->mount('culturefeed/oauth', new AuthControllerProvider());
+        // TODO: The legacy CultureFeed OAuth login is believed to be unused. Remove during the Symfony migration if
+        // Sentry reports no calls.
+        $oauthControllers = (new AuthControllerProvider())->connect($this);
+        $oauthControllers->before(new UnusedRouteReporter());
+        $this->mount('culturefeed/oauth', $oauthControllers);
 
         $this->mount('widgets', new WidgetAPIControllerProvider());
 
