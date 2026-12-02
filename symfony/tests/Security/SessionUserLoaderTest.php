@@ -40,6 +40,11 @@ final class SessionUserLoaderTest extends TestCase
             {
                 return $this->users[$idToken] ?? null;
             }
+
+            public function hasAccessOnIntegration(string $idToken, string $integrationId): bool
+            {
+                return false;
+            }
         };
 
         $this->loader = new SessionUserLoader(

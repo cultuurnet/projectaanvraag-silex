@@ -1,0 +1,39 @@
+# The connection settings come from the shared config.yml (see App\Kernel).
+# Silex owns the database schema: never run schema or migration commands from this app.
+doctrine:
+    dbal:
+        driver: '%legacy.database.driver%'
+        host: '%legacy.database.host%'
+        port: '%legacy.database.port%'
+        user: '%legacy.database.user%'
+        password: '%legacy.database.password%'
+        dbname: '%legacy.database.dbname%'
+        charset: '%legacy.database.charset%'
+    orm:
+        # Deploys don't warm up the cache, so generate missing proxies on demand.
+        auto_generate_proxy_classes: 2
+        naming_strategy: doctrine.orm.naming_strategy.default
+        auto_mapping: true
+        mappings:
+            App:
+                type: annotation
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: 'App\Entity'
+                alias: App
+
+when@prod:
+    doctrine:
+        orm:
+            metadata_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+
+    framework:
+        cache:
+            pools:
+                doctrine.system_cache_pool:
+                    adapter: cache.system

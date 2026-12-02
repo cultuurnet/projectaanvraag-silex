@@ -32,4 +32,18 @@ final class PlatformClient implements PlatformClientInterface
 
         return is_array($user) && $user !== [] ? $user : null;
     }
+
+    public function hasAccessOnIntegration(string $idToken, string $integrationId): bool
+    {
+        try {
+            $response = $this->platformClient->request(
+                'GET',
+                '/api/token/' . $idToken . '/integration/' . $integrationId
+            );
+
+            return $response->getStatusCode() === 200;
+        } catch (ExceptionInterface $e) {
+            return false;
+        }
+    }
 }

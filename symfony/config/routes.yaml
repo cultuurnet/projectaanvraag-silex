@@ -14,3 +14,8 @@ uitid_logout:
     path: /uitid/logout
     methods: [GET]
     controller: App\Controller\UserController::logout
+
+project:
+    path: /project/{id}
+    methods: [GET]
+    controller: App\Controller\ProjectController::getProject

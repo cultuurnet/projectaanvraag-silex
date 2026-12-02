@@ -16,9 +16,19 @@ final class FakePlatform
     private array $users = [];
 
     /**
+     * @var array<string, string[]> id token => integration ids the user may manage
+     */
+    private array $integrationAccess = [];
+
+    /**
      * @var string[]
      */
     private array $requestedUrls = [];
+
+    public function grantIntegrationAccess(string $idToken, string $integrationId): void
+    {
+        $this->integrationAccess[$idToken][] = $integrationId;
+    }
 
     public function addUser(string $idToken, string $sub, string $nickname): void
     {
@@ -41,7 +51,13 @@ final class FakePlatform
         $this->requestedUrls[] = $method . ' ' . $url;
 
         $prefix = 'https://platform.test/api/token/';
-        $idToken = strpos($url, $prefix) === 0 ? substr($url, strlen($prefix)) : '';
+        $path = strpos($url, $prefix) === 0 ? substr($url, strlen($prefix)) : '';
+        if (preg_match('#^([^/]*)/integration/([^/]+)$#', $path, $matches) === 1) {
+            $hasAccess = in_array($matches[2], $this->integrationAccess[$matches[1]] ?? [], true);
+            return new MockResponse('', ['http_code' => $hasAccess ? 200 : 403]);
+        }
+
+        $idToken = $path;
         if (!isset($this->users[$idToken])) {
             return new MockResponse('', ['http_code' => 404]);
         }

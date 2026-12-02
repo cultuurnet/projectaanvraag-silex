@@ -1,0 +1,39 @@
+# The first two entries of integration_types.dist.yml in the Silex app, plus a type without action button.
+integration_types:
+  24378:
+      name: 'Widgets' # name of the type
+      description: 'Kant en klare html-modules die je in je website kan inpassen' # description show on the form
+      price: 110.0 # price for this widget
+      url: '/#!/integrations#widgets' # url for more information
+      get_started_url: 'https://documentatie.uitdatabank.be/content/widgets/latest/start.html'
+      extra_info: # list of bullet points that are shown in the footer of the application
+        - 'Geschikt voor basisoplossingen'
+        - 'Zelf of door publiq in te stellen'
+      action_button: 'widgets'
+      group_id: 'group_id'
+      sapi_version: 3
+      type: 'output'
+      self_service: true
+      enable_activation: true
+      uitid_permissions: [3, 24378]
+      uitpas_permissions: [22678]
+      insightly_integration_type: 'WIDGETS_V3'
+  24379:
+      name: 'Search API 3'
+      description: 'Toegang tot de nieuwste zoekengine van de UiTdatabank'
+      price: 80.0
+      url: '/#!/integrations#api'
+      get_started_url: 'https://documentatie.uitdatabank.be/content/search_api_3/latest/getting-started.html'
+      extra_info:
+        - 'Gestoeld op de JSON-LD-technologie'
+        - 'Robuuste performantie'
+      group_id: 'group_id'
+      sapi_version: 3
+      type: 'output'
+      self_service: true
+      enable_activation: true
+      uitid_permissions: [3, 24379]
+      uitpas_permissions: [22678]
+      insightly_integration_type: 'SEARCH_V3'
+  1:
+      name: 'Minimal'

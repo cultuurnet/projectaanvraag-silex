@@ -10,4 +10,9 @@ interface PlatformClientInterface
      * @return array<string, mixed>|null
      */
     public function getUserForToken(string $idToken): ?array;
+
+    /**
+     * Whether the user of the id token may manage the integration on publiq-platform.
+     */
+    public function hasAccessOnIntegration(string $idToken, string $integrationId): bool;
 }

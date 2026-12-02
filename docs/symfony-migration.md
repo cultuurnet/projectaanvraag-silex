@@ -47,6 +47,14 @@ request ──> web/index.php ──> App\Strangler\SymfonyRoutes::matches()?
 
 The open-project route comes last because it writes the session objects that the remaining Silex routes need for login.
 
+## Deliberate differences from Silex
+
+- `GET /project/{id}` returns the project as stored in MySQL. Silex also merged in the data of the project's
+  UiTiD v1 (CultureFeed) consumers: name, description, logo, domain, content filter and the consumer secrets.
+  widget-beheer-angular only uses the id and name, and dropping it keeps culturefeed-php (OAuth 1, Guzzle 3)
+  out of the Symfony app.
+- `GET /uitid/logout` deletes the session cookie instead of sending a new, empty session id.
+
 ## Development
 
 ```bash
