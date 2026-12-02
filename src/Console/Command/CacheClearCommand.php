@@ -38,11 +38,14 @@ class CacheClearCommand extends Command
         // Empty cache folder.
         $this->emptyCacheDirectory();
 
+        // The Symfony app does not check its compiled container for changes in production.
+        $this->removeDirectoryContents(dirname(__DIR__, 3) . '/symfony/var/cache');
+
         /** @var RedisCache $redisCache */
         $redisCache = $this->getInstance('cache_doctrine_redis');
         $redisCache->flushAll();
 
-        $output->writeln('Redis and filesystem cache was cleared');
+        $output->writeln('Redis, filesystem and Symfony cache was cleared');
     }
 
     /**
@@ -56,6 +59,27 @@ class CacheClearCommand extends Command
         foreach ($recursiveIterator as $file) {
             if (!$file->isDir()) {
                 unlink($file);
+            }
+        }
+    }
+
+    /**
+     * Remove all files and directories inside the given directory.
+     */
+    private function removeDirectoryContents(string $directory)
+    {
+        if (!is_dir($directory)) {
+            return;
+        }
+
+        $directoryIterator = new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS);
+        $recursiveIterator = new RecursiveIteratorIterator($directoryIterator, RecursiveIteratorIterator::CHILD_FIRST);
+        /** @var \SplFileInfo $file */
+        foreach ($recursiveIterator as $file) {
+            if ($file->isDir() && !$file->isLink()) {
+                rmdir($file->getPathname());
+            } else {
+                unlink($file->getPathname());
             }
         }
     }

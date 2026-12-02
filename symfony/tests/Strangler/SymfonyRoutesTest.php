@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Tests\Strangler;
+
+use App\Strangler\SymfonyRoutes;
+use PHPUnit\Framework\TestCase;
+
+final class SymfonyRoutesTest extends TestCase
+{
+    /**
+     * @dataProvider symfonyRequests
+     */
+    public function testItSendsPortedRoutesToSymfony(string $method, string $uri): void
+    {
+        $this->assertTrue(SymfonyRoutes::matches($method, $uri));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public function symfonyRequests(): array
+    {
+        return [
+            'GET' => ['GET', '/symfony/health'],
+            'lowercase method' => ['get', '/symfony/health'],
+            'HEAD uses the GET routes' => ['HEAD', '/symfony/health'],
+            'CORS preflight' => ['OPTIONS', '/symfony/health'],
+            'query string is ignored' => ['GET', '/symfony/health?foo=bar'],
+            'absolute URI' => ['GET', 'https://example.com/symfony/health'],
+        ];
+    }
+
+    /**
+     * @dataProvider silexRequests
+     */
+    public function testItKeepsOtherRoutesOnSilex(string $method, string $uri): void
+    {
+        $this->assertFalse(SymfonyRoutes::matches($method, $uri));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public function silexRequests(): array
+    {
+        return [
+            'other method' => ['POST', '/symfony/health'],
+            'trailing slash' => ['GET', '/symfony/health/'],
+            'prefix only' => ['GET', '/symfony/healthcheck'],
+            'not ported' => ['GET', '/project/123'],
+            'root' => ['GET', '/'],
+            'empty' => ['GET', ''],
+        ];
+    }
+}

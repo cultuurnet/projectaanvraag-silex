@@ -1,6 +1,14 @@
 <?php
 use CultuurNet\ProjectAanvraag\WebApplication;
 
+// Routes that are already ported to Symfony are handled by the Symfony app (see docs/symfony-migration.md).
+// This check runs before any autoloader is loaded, so the two apps never share a process.
+require_once __DIR__ . '/../symfony/src/Strangler/SymfonyRoutes.php';
+if (\App\Strangler\SymfonyRoutes::matches($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/')) {
+    require __DIR__ . '/../symfony/public/index.php';
+    return;
+}
+
 //tideways_enable(TIDEWAYS_FLAGS_NO_SPANS);
 
 require_once __DIR__.'/../vendor/autoload.php';

@@ -15,13 +15,14 @@ task :build_artifact do |task|
   FileUtils.mkdir_p('pkg')
   FileUtils.mkdir_p('cache')
   FileUtils.mkdir_p('log')
+  FileUtils.mkdir_p('symfony/var')
   FileUtils.touch('config.yml')
   FileUtils.touch('user_roles.yml')
   FileUtils.touch('integration_types.yml')
 
   system("fpm -s dir -t deb -n #{artifact_name} -v #{version} -a all -p pkg \
     --prefix /var/www/projectaanvraag-api \
-    -x '.git*' -x pkg -x '*.dist.yml' -x Jenkinsfile -x 'Gemfile*' -x 'docker*' \
+    -x '.git*' -x pkg -x 'symfony/var/*' -x 'symfony/.env.local' -x '*.dist.yml' -x Jenkinsfile -x 'Gemfile*' -x 'docker*' \
     --config-files /var/www/projectaanvraag-api/config.yml \
     --config-files /var/www/projectaanvraag-api/user_roles.yml \
     --config-files /var/www/projectaanvraag-api/integration_types.yml \

@@ -2,6 +2,7 @@
 /pkg
 .bundle
 .env
+!/symfony/.env
 config.yml
 /user_roles.yml
 /integration_types.yml

@@ -1,0 +1,65 @@
+<?php
+
+namespace App;
+
+use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Component\Config\Loader\LoaderInterface;
+use Symfony\Component\Config\Resource\FileExistenceResource;
+use Symfony\Component\Config\Resource\FileResource;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\HttpKernel\Kernel as BaseKernel;
+use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+use Symfony\Component\Yaml\Yaml;
+
+class Kernel extends BaseKernel
+{
+    use MicroKernelTrait;
+
+    /**
+     * Path of the config.yml that is shared with the Silex app.
+     */
+    public function getLegacyConfigPath(): string
+    {
+        return dirname($this->getProjectDir()) . '/config.yml';
+    }
+
+    protected function configureContainer(
+        ContainerConfigurator $container,
+        LoaderInterface $loader,
+        ContainerBuilder $builder
+    ): void {
+        $this->registerLegacyConfig($builder);
+
+        $container->import('../config/{packages}/*.yaml');
+        $container->import('../config/{packages}/' . $this->environment . '/*.yaml');
+        $container->import('../config/services.yaml');
+    }
+
+    protected function configureRoutes(RoutingConfigurator $routes): void
+    {
+        $routes->import('../config/routes.yaml');
+    }
+
+    /**
+     * Exposes values of the Silex config.yml as container parameters, so both apps run on one config file.
+     */
+    private function registerLegacyConfig(ContainerBuilder $builder): void
+    {
+        $path = $this->getLegacyConfigPath();
+        $builder->addResource(new FileExistenceResource($path));
+
+        $contents = '';
+        $config = [];
+        if (is_file($path)) {
+            $builder->addResource(new FileResource($path));
+            $contents = (string) file_get_contents($path);
+            $config = Yaml::parse($contents) ?: [];
+        }
+
+        $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
+        $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
+        // config.yml has no dedicated secret, so derive one from its (secret) contents.
+        $builder->setParameter('legacy.secret', hash('sha256', 'projectaanvraag-symfony' . $contents));
+    }
+}

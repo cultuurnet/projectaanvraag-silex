@@ -1,0 +1,6 @@
+# Every route here must also be listed in App\Strangler\SymfonyRoutes,
+# otherwise web/index.php keeps sending the request to Silex.
+health:
+    path: /symfony/health
+    methods: [GET]
+    controller: App\Controller\HealthController
