@@ -35,6 +35,8 @@ final class SymfonyRoutes
             '#^/widgets/api/widget-types$#',
             '#^/widgets/api/css-stats$#',
             '#^/widgets/layout/(v3/)?[^/.]+\.js$#',
+            '#^/widgets/autocomplete/regions/[^/]+(/[^/]+)?$#',
+            '#^/event/[^/]+$#',
             '#^/widgets/api/project/[^/]+/widget-page(/[^/]+)?$#',
             '#^/widgets/api/render/[^/]+/[^/]+(/draft|/detail|/search-results-with-facets|/tips-embed/[^/]+)?$#',
         ],

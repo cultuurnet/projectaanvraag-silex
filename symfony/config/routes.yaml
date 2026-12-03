@@ -104,3 +104,15 @@ widget_layout_current:
     path: /widgets/layout/v3/{widgetPage}.js
     methods: [GET]
     controller: App\Controller\WidgetLayoutController::renderPageForceCurrent
+
+region_autocomplete:
+    path: /widgets/autocomplete/regions/{searchString}/{language}
+    methods: [GET]
+    controller: App\Controller\RegionController::autocomplete
+    defaults:
+        language: nl
+
+share_proxy:
+    path: /event/{offer}
+    methods: [GET]
+    controller: App\Controller\ShareProxyController::socialShareProxy

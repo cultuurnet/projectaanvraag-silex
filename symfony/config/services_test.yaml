@@ -6,6 +6,7 @@ parameters:
     legacy.check_access_on_platform: true
     # The settings the Silex output in tests/Fixtures was recorded with.
     legacy.legacy_host: '%kernel.project_dir%/tests/Fixtures/widget_layout/legacy_host'
+    legacy.disable_social_sharing: false
     legacy.rabbitmq.exchange: main_exchange
     legacy.rabbitmq.disable_delay: false
     # The settings the Silex output in tests/Fixtures/widget_render was created with.
