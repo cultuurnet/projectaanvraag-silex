@@ -85,6 +85,18 @@ class Kernel extends BaseKernel
         );
         // Silex stores the widget pages in this database (the widget count of a project uses "widgets").
         $builder->setParameter('legacy.mongodb.dbname', $mongodb['dbname'] ?? 'widgets');
+        $builder->setParameter('legacy.widget_rendering', [
+            'locale' => $config['locale'] ?? 'nl',
+            'social_host' => $config['social_host'] ?? '',
+            'disable_social_sharing' => (bool) ($config['features']['disable_social_sharing'] ?? false),
+            'google_tag_manager' => $config['google_tag_manager'] ?? null,
+            'holidays_api' => $config['holidays_api'] ?? [],
+            'search_api' => $config['search_api'] ?? [],
+            'curatoren_api' => $config['curatoren_api'] ?? [],
+            'uitpas_api' => $config['uitpas_api'] ?? [],
+            'cache_redis' => $config['cache']['redis'] ?? [],
+            'annotations_cache' => $config['annotations']['cache'] ?? ['enabled' => false],
+        ]);
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

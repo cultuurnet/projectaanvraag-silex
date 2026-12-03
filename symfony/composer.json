@@ -6,17 +6,26 @@
     "require": {
         "php": "^7.4",
         "ext-json": "*",
+        "cultuurnet/search-v3": "dev-main-php7",
         "doctrine/annotations": "^1.14",
+        "doctrine/cache": "^1.13",
         "doctrine/doctrine-bundle": "^2.7",
         "doctrine/orm": "^2.14",
+        "guzzle/http": "^3.9",
+        "guzzlehttp/guzzle": "^7.4.5",
+        "kevinrob/guzzle-cache-middleware": "^4.1",
         "mongodb/mongodb": "^1.8",
+        "pimple/pimple": "^3.5",
         "sentry/sentry-symfony": "^5.17",
+        "simple-bus/message-bus": "^6.2",
         "symfony/console": "5.4.*",
         "symfony/dotenv": "5.4.*",
         "symfony/framework-bundle": "5.4.*",
         "symfony/http-client": "5.4.*",
         "symfony/security-bundle": "5.4.*",
-        "symfony/yaml": "5.4.*"
+        "symfony/translation": "5.4.*",
+        "symfony/yaml": "5.4.*",
+        "twig/twig": "^2.16"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1",
@@ -27,7 +36,11 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "src/"
+            "App\\": "src/",
+            "CultuurNet\\ProjectAanvraag\\": [
+                "../src/",
+                "../app/"
+            ]
         }
     },
     "autoload-dev": {

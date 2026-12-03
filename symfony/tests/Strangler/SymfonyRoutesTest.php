@@ -38,6 +38,7 @@ final class SymfonyRoutesTest extends TestCase
             'widget pages' => ['GET', '/widgets/api/project/42/widget-page'],
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
+            'draft widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/draft'],
         ];
     }
 
@@ -73,7 +74,9 @@ final class SymfonyRoutesTest extends TestCase
             'widget page delete' => ['DELETE', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page publish' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/publish'],
             'widget page publish preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1/publish', 'POST'],
-            'widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/draft'],
+            'published widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1'],
+            'detail page rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/detail'],
+            'tips embed rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/abc'],
         ];
     }
 }

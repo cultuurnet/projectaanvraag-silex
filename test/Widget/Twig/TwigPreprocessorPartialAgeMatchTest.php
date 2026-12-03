@@ -36,7 +36,6 @@ class TwigPreprocessorPartialAgeMatchTest extends TestCase
         $constructorArguments = [
             $this->createMock(\Twig_Environment::class),
             $requestStack,
-            $this->createMock(\CultureFeed::class),
             'https://social.example',
             $this->createMock(FilterForKeyWithFallback::class),
             $this->createMock(TranslateTerm::class),

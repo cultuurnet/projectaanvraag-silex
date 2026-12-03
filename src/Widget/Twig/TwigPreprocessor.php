@@ -45,11 +45,6 @@ class TwigPreprocessor
     protected $request;
 
     /**
-     * @var \CultureFeed
-     */
-    protected $cultureFeed;
-
-    /**
      * @var string
      */
     protected $socialHost;
@@ -93,22 +88,22 @@ class TwigPreprocessor
      * TwigPreprocessor constructor.
      * @param \Twig_Environment $twig
      * @param RequestContext $requestContext
+     * @param TranslatorInterface|\Symfony\Contracts\Translation\TranslatorInterface $translator
+     *   Untyped, because Silex (Symfony 3.4) and Symfony 5.4 use different translator interfaces.
      */
     public function __construct(
         \Twig_Environment $twig,
         RequestStack $requestStack,
-        \CultureFeed $cultureFeed,
         string $socialHost,
         FilterForKeyWithFallback $translateWithFallback,
         TranslateTerm $translateTerm,
-        TranslatorInterface $translator,
+        $translator,
         CuratorenClient $curatorenClient,
         UitpasClient $uitpasClient,
         bool $disableSocialSharing
     ) {
         $this->twig = $twig;
         $this->request = $requestStack->getCurrentRequest();
-        $this->cultureFeed = $cultureFeed;
         $this->socialHost = $socialHost;
         $this->filterForKeyWithFallback = $translateWithFallback;
         $this->translateTerm = $translateTerm;

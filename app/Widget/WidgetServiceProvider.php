@@ -77,7 +77,6 @@ class WidgetServiceProvider implements ServiceProviderInterface
             return new TwigPreprocessor(
                 $pimple['twig'],
                 $pimple['request_stack'],
-                $pimple['culturefeed'],
                 $pimple['config']['social_host'],
                 new FilterForKeyWithFallback('nl'),
                 new TranslateTerm(

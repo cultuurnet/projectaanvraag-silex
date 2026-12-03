@@ -98,7 +98,7 @@ final class WidgetPageSerializer
 
             $settings = isset($widget['settings']) && is_array($widget['settings']) ? $widget['settings'] : [];
             if ($convertDefaultImage) {
-                $settings = $this->convertDefaultImage($settings);
+                $settings = DefaultImageSetting::convert($settings);
             }
 
             if ($type === 'search-form') {
@@ -121,25 +121,6 @@ final class WidgetPageSerializer
         }
 
         return array_values($serialized);
-    }
-
-    /**
-     * Port of the Silex PageRows ODM type: "default_image" used to be a boolean, now it is an object.
-     *
-     * @param array<mixed> $settings
-     *
-     * @return array<mixed>
-     */
-    private function convertDefaultImage(array $settings): array
-    {
-        foreach (['items', 'detail_page'] as $group) {
-            $defaultImage = $settings[$group]['image']['default_image'] ?? null;
-            if (is_bool($defaultImage)) {
-                $settings[$group]['image']['default_image'] = ['enabled' => $defaultImage, 'type' => 'uit'];
-            }
-        }
-
-        return $settings;
     }
 
     /**

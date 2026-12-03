@@ -26,7 +26,6 @@ class TwigPreprocessorOvernightStayTest extends TestCase
         $this->twigPreprocessor = new TwigPreprocessor(
             $this->createMock(\Twig_Environment::class),
             new RequestStack(),
-            $this->createMock(\CultureFeed::class),
             'https://social.example',
             $this->createMock(FilterForKeyWithFallback::class),
             $this->createMock(TranslateTerm::class),

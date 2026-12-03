@@ -20,6 +20,16 @@ request ──> web/index.php ──> App\Strangler\SymfonyRoutes::matches()?
 - Symfony reads the MongoDB widget pages with the plain `mongodb/mongodb` library, without Doctrine ODM: ODM 2 needs a newer `ext-mongodb` than the servers have (1.9). `WidgetPageSerializer` builds the same JSON as the Silex entity, layout and widget type classes.
 - The widget types and layouts are defined by annotations on Silex classes. Symfony reads a copy in `symfony/config/widget_types.json`; the Silex test `test/Widget/SymfonyWidgetTypesTest.php` fails when the copy is out of date and shows the new content.
 
+## Shared widget rendering code
+
+Rendering widgets (draft preview, public rendering, layout JS) is done by the Silex classes in `src/Widget` and the templates in `views/`: about 6,000 lines of PHP that build the search queries and the HTML for customer websites. Symfony reuses that code as is instead of rewriting it, so the output stays identical:
+
+- `symfony/composer.json` autoloads `CultuurNet\ProjectAanvraag\` from `../src` and `../app`, and installs what that code needs: Twig 2, Pimple, cultuurnet/search-v3, Guzzle, the Guzzle cache middleware, Doctrine Cache, SimpleBus and `guzzle/http` 3 (for `Guzzle\Http\Url`).
+- `App\LegacyWidget\LegacyWidgetContainerFactory` builds a Pimple container with the same Silex service providers (`WidgetServiceProvider`, the search, UiTPAS and Curatoren API providers, `CacheProvider`) and the settings from `config.yml`. It uses the Silex `cache/` directory, so `projectaanvraag:cache-clear` still empties it.
+- Changes in `src/Widget` therefore change both apps. Keep that code compatible with Symfony 3.4 (Silex) and 5.4: e.g. the translator is passed without a type, because the two versions have different interfaces.
+- The tests in `symfony/tests/Controller/RenderWidgetControllerTest.php` compare the output with responses the real Silex app gave for the same pages and search API answers.
+- Rewriting this code (and dropping Twig 2, Pimple and Guzzle 3) belongs to the PHP 8 upgrade, after Silex is gone.
+
 ## Porting a feature (one PR per feature)
 
 1. Port the routes, services and tests to `symfony/`. The responses must stay identical to the Silex ones (status, headers, body, JSONP), because widget-beheer-angular, publiq-platform and customer websites depend on them.

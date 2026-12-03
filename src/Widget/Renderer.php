@@ -37,7 +37,8 @@ class Renderer implements RendererInterface
     protected $googleTagManagerId;
 
     /**
-     * @var EntityRepository
+     * Only needed by renderPage(). The Symfony app does not render pages yet and passes null.
+     * @var EntityRepository|null
      */
     protected $projectRepository;
 
@@ -87,7 +88,7 @@ class Renderer implements RendererInterface
      * @param $googleTagManagerId
      * @param ProjectServiceInterface $projectService
      */
-    public function __construct(WidgetPluginManager $widgetPluginManager, $googleTagManagerId, EntityRepository $projectRepository, SearchClientInterface $searchClient, SearchClientInterface $searchClientTest, CuratorenClient $curatorenClient, CuratorenClient $curatorenClientTest, bool $useClientIds)
+    public function __construct(WidgetPluginManager $widgetPluginManager, $googleTagManagerId, ?EntityRepository $projectRepository, SearchClientInterface $searchClient, SearchClientInterface $searchClientTest, CuratorenClient $curatorenClient, CuratorenClient $curatorenClientTest, bool $useClientIds)
     {
         $this->widgetPluginManager = $widgetPluginManager;
         $this->googleTagManagerId = $googleTagManagerId;

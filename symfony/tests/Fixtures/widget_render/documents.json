@@ -1,0 +1,141 @@
+{
+ "page_draft": {
+  "id": "page-1",
+  "version": 3,
+  "title": "Concept",
+  "draft": true,
+  "project_id": "42",
+  "language": "nl",
+  "rows": [
+   {
+    "type": "one-col",
+    "regions": {
+     "content": {
+      "widgets": [
+       {
+        "id": "w-html",
+        "name": "Tekst",
+        "type": "html",
+        "settings": {
+         "content": {
+          "body": "<p>Hallo <script>alert(1)</script><a href=\"https://x\">link</a></p>"
+         }
+        }
+       },
+       {
+        "id": "w-form",
+        "name": "Zoeken",
+        "type": "search-form",
+        "settings": {
+         "general": {
+          "destination": "https://example.com/agenda",
+          "button_label": "Vind"
+         }
+        }
+       },
+       {
+        "id": "w-results",
+        "name": "Resultaten",
+        "type": "search-results",
+        "settings": {
+         "items": {
+          "image": {
+           "default_image": true
+          }
+         }
+        }
+       },
+       {
+        "id": "w-tips",
+        "name": "Tips",
+        "type": "tips",
+        "settings": {}
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "2col-sidebar-left",
+    "regions": {
+     "sidebar": {
+      "widgets": [
+       {
+        "id": "w-facets",
+        "name": "Filters",
+        "type": "facets",
+        "settings": {
+         "search_results": "w-results",
+         "filters": {
+          "what": true,
+          "where": true,
+          "when": true,
+          "facilities": true
+         }
+        }
+       }
+      ]
+     },
+     "content": {
+      "widgets": []
+     }
+    }
+   }
+  ]
+ },
+ "page_published": {
+  "id": "page-1",
+  "version": 3,
+  "title": "Live",
+  "draft": false,
+  "project_id": "42",
+  "rows": [
+   {
+    "type": "one-col",
+    "regions": {
+     "content": {
+      "widgets": [
+       {
+        "id": "w-html",
+        "type": "html",
+        "settings": {
+         "content": {
+          "body": "<p>Gepubliceerd</p>"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "page_fr": {
+  "id": "page-2",
+  "version": 3,
+  "draft": true,
+  "project_id": "7",
+  "language": "fr",
+  "rows": [
+   {
+    "type": "one-col",
+    "regions": {
+     "content": {
+      "widgets": [
+       {
+        "id": "w-form",
+        "type": "search-form",
+        "settings": {}
+       },
+       {
+        "id": "w-results",
+        "type": "search-results",
+        "settings": {}
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
