@@ -116,3 +116,11 @@ share_proxy:
     path: /event/{offer}
     methods: [GET]
     controller: App\Controller\ShareProxyController::socialShareProxy
+
+upload:
+    path: /upload
+    methods: [POST]
+    controller: App\Controller\UploadController::upload
+    defaults:
+        # The Silex names, see App\Sentry\UnusedRouteReporter.
+        _unused_route: { route: POST_upload, controller: 'upload_controller:upload' }

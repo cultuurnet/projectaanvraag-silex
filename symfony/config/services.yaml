@@ -90,6 +90,12 @@ services:
         arguments:
             $disableSocialSharing: '%legacy.disable_social_sharing%'
 
+    App\Controller\UploadController:
+        tags: ['controller.service_arguments']
+        arguments:
+            # The folder of the Silex UploadController.
+            $uploadDirectory: '/var/www/projectaanvraag-api/web/assets/uploads/'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'
