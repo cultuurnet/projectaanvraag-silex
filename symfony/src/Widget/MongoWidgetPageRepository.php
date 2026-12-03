@@ -37,6 +37,43 @@ final class MongoWidgetPageRepository implements WidgetPageRepositoryInterface
         return $this->find(['id' => $widgetPageId], []);
     }
 
+    public function insert(array $document): void
+    {
+        $this->getCollection()->insertOne($this->toBson($document));
+    }
+
+    public function upsert(string $internalId, array $set): void
+    {
+        unset($set['_id']);
+        $this->getCollection()->updateOne(['_id' => $internalId], ['$set' => $this->toBson($set)], ['upsert' => true]);
+    }
+
+    public function delete(string $widgetPageId, ?bool $draft = null): void
+    {
+        $filter = ['id' => $widgetPageId];
+        if ($draft !== null) {
+            $filter['draft'] = $draft;
+        }
+
+        $this->getCollection()->deleteMany($filter);
+    }
+
+    /**
+     * @param array<string, mixed> $fields
+     *
+     * @return array<string, mixed>
+     */
+    private function toBson(array $fields): array
+    {
+        foreach ($fields as $name => $value) {
+            if ($value instanceof StoredTimestamp) {
+                $fields[$name] = new Timestamp($value->getIncrement(), $value->getSeconds());
+            }
+        }
+
+        return $fields;
+    }
+
     /**
      * @param array<string, mixed> $filter
      * @param array<string, mixed> $options
@@ -55,7 +92,7 @@ final class MongoWidgetPageRepository implements WidgetPageRepositoryInterface
     }
 
     /**
-     * Silex stores "created" and "last_updated" as BSON timestamps and outputs their seconds.
+     * Silex stores "created" and "last_updated" as BSON timestamps.
      *
      * @param array<string, mixed> $document
      *
@@ -65,7 +102,10 @@ final class MongoWidgetPageRepository implements WidgetPageRepositoryInterface
     {
         foreach (['created', 'last_updated'] as $field) {
             if (($document[$field] ?? null) instanceof Timestamp) {
-                $document[$field] = $document[$field]->getTimestamp();
+                $document[$field] = new StoredTimestamp(
+                    $document[$field]->getTimestamp(),
+                    $document[$field]->getIncrement()
+                );
             }
         }
 

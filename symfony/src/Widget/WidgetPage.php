@@ -30,7 +30,7 @@ final class WidgetPage
     }
 
     /**
-     * @param array<string, mixed> $document A raw WidgetPage document, with timestamps as seconds.
+     * @param array<string, mixed> $document A raw WidgetPage document, with timestamps as StoredTimestamp or seconds.
      */
     public static function fromDocument(array $document): self
     {
@@ -64,6 +64,14 @@ final class WidgetPage
     {
         $value = $this->get($field);
 
-        return is_scalar($value) ? (string) $value : null;
+        return is_scalar($value) || $value instanceof StoredTimestamp ? (string) $value : null;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getDocument(): array
+    {
+        return $this->document;
     }
 }

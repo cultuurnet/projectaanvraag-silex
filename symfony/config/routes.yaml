@@ -44,3 +44,28 @@ widget_render_draft:
     path: /widgets/api/render/{widgetPage}/{widgetId}/draft
     methods: [GET]
     controller: App\Controller\RenderWidgetController::renderDraft
+
+widget_page_update:
+    path: /widgets/api/project/{project}/widget-page
+    methods: [PUT]
+    controller: App\Controller\WidgetPageWriteController::updateWidgetPage
+
+widget_page_publish:
+    path: /widgets/api/project/{project}/widget-page/{widgetPage}/publish
+    methods: [POST]
+    controller: App\Controller\WidgetPageWriteController::publishWidgetPage
+
+widget_page_revert:
+    path: /widgets/api/project/{project}/widget-page/{widgetPage}/revert
+    methods: [POST]
+    controller: App\Controller\WidgetPageWriteController::revertWidgetPage
+
+widget_page_upgrade:
+    path: /widgets/api/project/{project}/widget-page/{widgetPage}/upgrade
+    methods: [POST]
+    controller: App\Controller\WidgetPageWriteController::upgradeWidgetPage
+
+widget_page_delete:
+    path: /widgets/api/project/{project}/widget-page/{widgetPage}
+    methods: [DELETE]
+    controller: App\Controller\WidgetPageWriteController::deleteWidgetPage
