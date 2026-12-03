@@ -40,6 +40,10 @@ final class SymfonyRoutesTest extends TestCase
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
             'draft widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/draft'],
+            'published widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1?origin=https%3A%2F%2Fx.be'],
+            'detail page rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/detail?cdbid=abc'],
+            'search results with facets' => ['GET', '/widgets/api/render/a1b2c3/w1/search-results-with-facets'],
+            'tips embed rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/abc%20def'],
             'widget page save' => ['PUT', '/widgets/api/project/42/widget-page'],
             'widget page save preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page', 'PUT'],
             'widget page delete' => ['DELETE', '/widgets/api/project/42/widget-page/a1b2c3'],
@@ -79,9 +83,8 @@ final class SymfonyRoutesTest extends TestCase
             'preflight for a method Silex handles' => ['OPTIONS', '/project/42', 'DELETE'],
             'widget page with a trailing slash' => ['PUT', '/widgets/api/project/42/widget-page/'],
             'other widget page action' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/copy'],
-            'published widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1'],
-            'detail page rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/detail'],
-            'tips embed rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/abc'],
+            'other render route' => ['GET', '/widgets/api/render/a1b2c3/w1/print'],
+            'tips embed without cdbid' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/'],
         ];
     }
 }

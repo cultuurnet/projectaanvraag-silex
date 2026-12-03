@@ -98,6 +98,17 @@ class Kernel extends BaseKernel
             'annotations_cache' => $config['annotations']['cache'] ?? ['enabled' => false],
         ]);
         $builder->setParameter('legacy.css_stats.timeout', (float) ($config['css_stats']['timeout'] ?? 5));
+        // The RabbitMQ of the Silex consumer, for the article links.
+        $rabbitmq = $config['rabbitmq'] ?? [];
+        $builder->setParameter('legacy.rabbitmq.connection', [
+            'host' => (string) ($rabbitmq['host'] ?? 'localhost'),
+            'port' => (int) ($rabbitmq['port'] ?? 5672),
+            'user' => (string) ($rabbitmq['user'] ?? 'guest'),
+            'password' => (string) ($rabbitmq['password'] ?? 'guest'),
+            'vhost' => (string) ($rabbitmq['vhost'] ?? '/'),
+        ]);
+        $builder->setParameter('legacy.rabbitmq.exchange', (string) ($rabbitmq['exchange'] ?? ''));
+        $builder->setParameter('legacy.rabbitmq.disable_delay', (bool) ($rabbitmq['disable_delay'] ?? false));
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

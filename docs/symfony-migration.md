@@ -51,12 +51,12 @@ Rendering widgets (draft preview, public rendering, layout JS) is done by the Si
 | 7 | Draft rendering | `GET /widgets/api/render/{widgetPage}/{widgetId}/draft` |
 | 8 | Widget builder, write side | `PUT …/widget-page`, `POST …/publish`, `…/revert`, `…/upgrade`, `DELETE …/widget-page/{widgetPage}` |
 | 9 | CSS stats | `GET /widgets/api/css-stats` |
-| 10 | Public rendering and article links (Messenger) | `GET /widgets/api/render/{widgetPage}/{widgetId}[/detail\|/search-results-with-facets\|/tips-embed/{cdbid}]` |
+| 10 | Public rendering and article links | `GET /widgets/api/render/{widgetPage}/{widgetId}[/detail\|/search-results-with-facets\|/tips-embed/{cdbid}]` |
 | 11 | Layout JS | `GET /widgets/layout/{id}.js`, `GET /widgets/layout/v3/{id}.js` |
 | 12 | Region autocomplete and share proxy | `GET /widgets/autocomplete/regions/…`, `GET /event/{offer}` |
 | 13 | Upload, if still needed | `POST /upload` |
 | 14 | Open project (creates the session) | `GET /project/{uuid}/widget/` |
-| 15 | Remove Silex, move `symfony/` to the root, upgrade PHP | |
+| 15 | Remove Silex, move `symfony/` to the root, upgrade PHP. The article links then need a new consumer (e.g. Symfony Messenger) instead of `projectaanvraag:consumer`. | |
 
 The open-project route comes last because it writes the session objects that the remaining Silex routes need for login.
 
@@ -67,6 +67,7 @@ The open-project route comes last because it writes the session objects that the
   widget-beheer-angular only uses the id and name, and dropping it keeps culturefeed-php (OAuth 1, Guzzle 3)
   out of the Symfony app.
 - `GET /uitid/logout` deletes the session cookie instead of sending a new, empty session id.
+- Article links (`…/tips-embed/{cdbid}?origin=…`) are published to RabbitMQ in the Silex format, for the Silex consumer (`App\ArticleLinker\ArticleLinkPublisher`). Symfony declares the exchange before it binds the queue of failed messages to it, so it also works on a new RabbitMQ. Silex did it the other way around, on every request. Symfony only connects to RabbitMQ when it publishes an article link.
 
 ## Development
 

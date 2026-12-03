@@ -74,3 +74,23 @@ css_stats:
     path: /widgets/api/css-stats
     methods: [GET]
     controller: App\Controller\CssStatsController::getCssStats
+
+widget_render:
+    path: /widgets/api/render/{widgetPage}/{widgetId}
+    methods: [GET]
+    controller: App\Controller\RenderWidgetController::renderWidget
+
+widget_render_search_results_with_facets:
+    path: /widgets/api/render/{widgetPage}/{widgetId}/search-results-with-facets
+    methods: [GET]
+    controller: App\Controller\RenderWidgetController::renderSearchResultsWithFacets
+
+widget_render_detail:
+    path: /widgets/api/render/{widgetPage}/{widgetId}/detail
+    methods: [GET]
+    controller: App\Controller\RenderWidgetController::renderDetail
+
+widget_render_tips_embed:
+    path: /widgets/api/render/{widgetPage}/{widgetId}/tips-embed/{cdbid}
+    methods: [GET]
+    controller: App\Controller\RenderWidgetController::renderTipsEmbed
