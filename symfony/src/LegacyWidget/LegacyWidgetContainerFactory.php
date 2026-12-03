@@ -41,6 +41,8 @@ final class LegacyWidgetContainerFactory
 
     private RequestContext $requestContext;
 
+    private LegacyProjectRepository $projectRepository;
+
     /**
      * @var callable|null
      */
@@ -56,6 +58,7 @@ final class LegacyWidgetContainerFactory
         string $cacheDirectory,
         RequestStack $requestStack,
         RequestContext $requestContext,
+        LegacyProjectRepository $projectRepository,
         ?callable $httpHandler = null
     ) {
         $this->config = $config;
@@ -63,6 +66,7 @@ final class LegacyWidgetContainerFactory
         $this->cacheDirectory = $cacheDirectory;
         $this->requestStack = $requestStack;
         $this->requestContext = $requestContext;
+        $this->projectRepository = $projectRepository;
         $this->httpHandler = $httpHandler;
     }
 
@@ -118,8 +122,8 @@ final class LegacyWidgetContainerFactory
 
         $container['request_stack'] = $this->requestStack;
         $container['request_context'] = $this->requestContext;
-        // Only Renderer::renderPage() uses the project repository, the Symfony app does not render pages yet.
-        $container['project_repository'] = null;
+        // Renderer::renderPage() looks up the project of the page.
+        $container['project_repository'] = $this->projectRepository;
 
         $container['translator'] = function (): Translator {
             $translator = new Translator($this->config['locale']);

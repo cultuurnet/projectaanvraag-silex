@@ -37,8 +37,8 @@ class Renderer implements RendererInterface
     protected $googleTagManagerId;
 
     /**
-     * Only needed by renderPage(). The Symfony app does not render pages yet and passes null.
-     * @var EntityRepository|null
+     * Finds the project of a page in renderPage(): the Doctrine repository in Silex, an adapter in Symfony.
+     * @var EntityRepository|object
      */
     protected $projectRepository;
 
@@ -86,9 +86,9 @@ class Renderer implements RendererInterface
      * Renderer constructor.
      * @param WidgetPluginManager $widgetPluginManager
      * @param $googleTagManagerId
-     * @param ProjectServiceInterface $projectService
+     * @param EntityRepository|object $projectRepository An object with findOneBy(['id' => $id]).
      */
-    public function __construct(WidgetPluginManager $widgetPluginManager, $googleTagManagerId, ?EntityRepository $projectRepository, SearchClientInterface $searchClient, SearchClientInterface $searchClientTest, CuratorenClient $curatorenClient, CuratorenClient $curatorenClientTest, bool $useClientIds)
+    public function __construct(WidgetPluginManager $widgetPluginManager, $googleTagManagerId, $projectRepository, SearchClientInterface $searchClient, SearchClientInterface $searchClientTest, CuratorenClient $curatorenClient, CuratorenClient $curatorenClientTest, bool $useClientIds)
     {
         $this->widgetPluginManager = $widgetPluginManager;
         $this->googleTagManagerId = $googleTagManagerId;
