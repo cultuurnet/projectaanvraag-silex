@@ -63,6 +63,11 @@ services:
             # Where the Silex WidgetController caches the layout javascript of a page.
             $layoutCacheDirectory: '%kernel.project_dir%/../web/widgets/layout'
 
+    App\CssStats\CssStatsScraper:
+        arguments:
+            $httpClient: '@http_client'
+            $timeout: '%legacy.css_stats.timeout%'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

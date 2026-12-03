@@ -69,3 +69,8 @@ widget_page_delete:
     path: /widgets/api/project/{project}/widget-page/{widgetPage}
     methods: [DELETE]
     controller: App\Controller\WidgetPageWriteController::deleteWidgetPage
+
+css_stats:
+    path: /widgets/api/css-stats
+    methods: [GET]
+    controller: App\Controller\CssStatsController::getCssStats

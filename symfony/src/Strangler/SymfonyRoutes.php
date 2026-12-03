@@ -33,6 +33,7 @@ final class SymfonyRoutes
             // GET /project/{id}. "/project/{uuid}/widget/" stays on Silex (it has a slash after the id).
             '#^/project/[^/]+$#',
             '#^/widgets/api/widget-types$#',
+            '#^/widgets/api/css-stats$#',
             '#^/widgets/api/project/[^/]+/widget-page(/[^/]+)?$#',
             '#^/widgets/api/render/[^/]+/[^/]+/draft$#',
         ],

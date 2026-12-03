@@ -35,6 +35,7 @@ final class SymfonyRoutesTest extends TestCase
             'project import preflight' => ['OPTIONS', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f', 'POST'],
             'preflight with a lowercase method' => ['OPTIONS', '/project/42', 'get'],
             'widget types' => ['GET', '/widgets/api/widget-types'],
+            'css stats' => ['GET', '/widgets/api/css-stats?url=https%3A%2F%2Fwww.example.com'],
             'widget pages' => ['GET', '/widgets/api/project/42/widget-page'],
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],

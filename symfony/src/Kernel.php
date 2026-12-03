@@ -97,6 +97,7 @@ class Kernel extends BaseKernel
             'cache_redis' => $config['cache']['redis'] ?? [],
             'annotations_cache' => $config['annotations']['cache'] ?? ['enabled' => false],
         ]);
+        $builder->setParameter('legacy.css_stats.timeout', (float) ($config['css_stats']['timeout'] ?? 5));
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

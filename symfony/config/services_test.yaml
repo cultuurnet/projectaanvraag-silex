@@ -49,6 +49,16 @@ services:
             $requestContext: '@router.request_context'
             $httpHandler: '@App\Tests\Fixtures\FakeWidgetApis'
 
+    App\Tests\Fixtures\FakeWebsites:
+        public: true
+
+    App\CssStats\CssStatsScraper:
+        arguments:
+            $httpClient: !service
+                class: Symfony\Component\HttpClient\MockHttpClient
+                arguments: ['@App\Tests\Fixtures\FakeWebsites']
+            $timeout: 5
+
     # Expected errors in the tests would otherwise be logged to stderr.
     logger:
         class: Psr\Log\NullLogger
