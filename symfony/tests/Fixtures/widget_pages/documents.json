@@ -1,0 +1,152 @@
+{
+    "page_1_published": {
+        "id": "page-1",
+        "version": 2,
+        "title": "Live",
+        "draft": false,
+        "project_id": "42",
+        "created": 1700000000,
+        "last_updated": 1700000000,
+        "rows": []
+    },
+    "page_1_draft": {
+        "id": "page-1",
+        "version": 3,
+        "title": "Concept",
+        "draft": true,
+        "project_id": "42",
+        "created": 1700000100,
+        "last_updated": 1700000200,
+        "created_by": "auth0|owner",
+        "last_updated_by": "auth0|owner",
+        "css": ".x{}",
+        "selectedTheme": "dark",
+        "mobile": false,
+        "jquery": true,
+        "language": "fr",
+        "rows": [
+            {
+                "type": "one-col",
+                "lastIndex": 2,
+                "regions": {
+                    "content": {
+                        "widgets": [
+                            {
+                                "id": "w1",
+                                "name": "Zoeken",
+                                "type": "search-form",
+                                "settings": {
+                                    "general": {
+                                        "button_label": "Vind"
+                                    },
+                                    "fields": {
+                                        "extra": {
+                                            "age_filter": {
+                                                "enabled": true,
+                                                "label": "Leeftijd"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "id": "w2",
+                                "name": "Resultaten",
+                                "type": "search-results",
+                                "settings": {
+                                    "items": {
+                                        "image": {
+                                            "default_image": true
+                                        }
+                                    },
+                                    "detail_page": {
+                                        "image": {
+                                            "default_image": false
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "id": "w1",
+                                "name": "Dubbel",
+                                "type": "html",
+                                "settings": {
+                                    "content": {
+                                        "body": "<p>hi</p>"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "type": "2col-sidebar-left",
+                "regions": {
+                    "sidebar": {
+                        "widgets": [
+                            {
+                                "id": "w3",
+                                "type": "facets",
+                                "settings": {
+                                    "group_filters": {
+                                        "enabled": true,
+                                        "filters": []
+                                    }
+                                }
+                            },
+                            {
+                                "id": "w4",
+                                "type": "search-results",
+                                "settings": {
+                                    "items": {
+                                        "image": {
+                                            "default_image": true
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    "content": {}
+                }
+            }
+        ]
+    },
+    "page_2": {
+        "id": "page-2",
+        "version": 2,
+        "title": "Gepubliceerd",
+        "draft": false,
+        "project_id": "42",
+        "created": 1690000000,
+        "last_updated": 1690000000,
+        "mobile": true,
+        "rows": [
+            {
+                "type": "one-col",
+                "regions": {
+                    "content": {
+                        "widgets": [
+                            {
+                                "id": "t1",
+                                "type": "tips"
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "page_3_minimal": {
+        "id": "page-3",
+        "project_id": "42"
+    },
+    "other_project": {
+        "id": "page-9",
+        "draft": true,
+        "project_id": "7",
+        "created": 1700000000,
+        "rows": []
+    }
+}

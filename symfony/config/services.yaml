@@ -39,6 +39,17 @@ services:
         arguments:
             $uri: '%legacy.mongodb.uri%'
 
+    App\Widget\WidgetPageRepositoryInterface: '@App\Widget\MongoWidgetPageRepository'
+
+    App\Widget\MongoWidgetPageRepository:
+        arguments:
+            $uri: '%legacy.mongodb.uri%'
+            $database: '%legacy.mongodb.dbname%'
+
+    App\Widget\WidgetTypeDefinitions:
+        arguments:
+            $path: '%kernel.project_dir%/config/widget_types.json'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

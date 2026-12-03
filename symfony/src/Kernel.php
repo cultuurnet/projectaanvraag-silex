@@ -83,6 +83,8 @@ class Kernel extends BaseKernel
             'legacy.mongodb.uri',
             'mongodb://' . ($mongodb['host'] ?? 'localhost') . ':' . ($mongodb['port'] ?? 27017)
         );
+        // Silex stores the widget pages in this database (the widget count of a project uses "widgets").
+        $builder->setParameter('legacy.mongodb.dbname', $mongodb['dbname'] ?? 'widgets');
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

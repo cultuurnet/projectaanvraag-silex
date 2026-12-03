@@ -25,20 +25,28 @@ final class SymfonyRoutes
             '#^/uitid/logout$#',
             // GET /project/{id}. "/project/{uuid}/widget/" stays on Silex (it has a slash after the id).
             '#^/project/[^/]+$#',
+            '#^/widgets/api/widget-types$#',
+            // The write routes on these paths (PUT, DELETE) stay on Silex.
+            '#^/widgets/api/project/[^/]+/widget-page(/[^/]+)?$#',
         ],
     ];
 
-    public static function matches(string $method, string $requestUri): bool
+    /**
+     * @param string|null $preflightMethod The Access-Control-Request-Method header of a CORS preflight request.
+     */
+    public static function matches(string $method, string $requestUri, ?string $preflightMethod = null): bool
     {
         $path = self::path($requestUri);
-        $method = strtoupper($method);
+        $method = self::normalize($method);
 
-        if ($method === 'HEAD') {
-            $method = 'GET';
+        // A CORS preflight request goes to the app that handles the method it asks for, because Silex
+        // still handles other methods on some paths. Without that header, any ported method counts.
+        $methods = [$method];
+        if ($method === 'OPTIONS') {
+            $methods = $preflightMethod !== null && $preflightMethod !== ''
+                ? [self::normalize($preflightMethod)]
+                : array_keys(self::ROUTES);
         }
-
-        // CORS preflight requests go to the app that handles the route.
-        $methods = $method === 'OPTIONS' ? array_keys(self::ROUTES) : [$method];
 
         foreach ($methods as $candidate) {
             foreach (self::ROUTES[$candidate] ?? [] as $pattern) {
@@ -49,6 +57,13 @@ final class SymfonyRoutes
         }
 
         return false;
+    }
+
+    private static function normalize(string $method): string
+    {
+        $method = strtoupper($method);
+
+        return $method === 'HEAD' ? 'GET' : $method;
     }
 
     private static function path(string $requestUri): string
