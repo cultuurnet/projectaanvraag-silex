@@ -31,6 +31,7 @@ final class SymfonyRoutesTest extends TestCase
             'logout' => ['GET', '/uitid/logout'],
             'user preflight' => ['OPTIONS', '/uitid/user'],
             'project' => ['GET', '/project/42'],
+            'project import' => ['POST', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f'],
         ];
     }
 
@@ -52,7 +53,8 @@ final class SymfonyRoutesTest extends TestCase
             'trailing slash' => ['GET', '/symfony/health/'],
             'prefix only' => ['GET', '/symfony/healthcheck'],
             'project list' => ['GET', '/project/'],
-            'project import' => ['POST', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f'],
+            'project import with trailing slash' => ['POST', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f/'],
+            'project creation' => ['POST', '/project/'],
             'open project' => ['GET', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f/widget/'],
             'project activation' => ['GET', '/project/42/activate'],
             'user with another method' => ['POST', '/uitid/user'],

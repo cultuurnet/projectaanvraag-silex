@@ -2,6 +2,7 @@
 
 namespace App\EventSubscriber;
 
+use App\Exception\ValidationException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -36,6 +37,14 @@ final class JsonErrorSubscriber implements EventSubscriberInterface
         }
 
         $exception = $event->getThrowable();
+        if ($exception instanceof ValidationException) {
+            $event->setResponse(new JsonResponse(
+                ['code' => $exception->getValidationCode(), 'message' => $exception->getMessage()],
+                400
+            ));
+            return;
+        }
+
         if ($exception instanceof AccessDeniedHttpException) {
             $status = 403;
         } elseif ($exception instanceof NotFoundHttpException) {

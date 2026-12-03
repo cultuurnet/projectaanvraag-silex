@@ -8,3 +8,4 @@ sentry:
         ignore_exceptions:
             - Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException
             - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+            - App\Exception\ValidationException

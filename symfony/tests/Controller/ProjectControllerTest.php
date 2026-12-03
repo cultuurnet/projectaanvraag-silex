@@ -2,12 +2,8 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Project;
 use App\Tests\Fixtures\FakeWidgetPageCounter;
 use App\Tests\FunctionalTestCase;
-use Doctrine\DBAL\Connection;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 
 final class ProjectControllerTest extends FunctionalTestCase
 {
@@ -36,12 +32,7 @@ final class ProjectControllerTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        /** @var EntityManagerInterface $entityManager */
-        $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
-        $schemaTool = new SchemaTool($entityManager);
-        $metadata = [$entityManager->getClassMetadata(Project::class)];
-        $schemaTool->dropSchema($metadata);
-        $schemaTool->createSchema($metadata);
+        $this->createProjectTable();
 
         $this->insertProject([
             'id' => 42,
@@ -165,18 +156,5 @@ final class ProjectControllerTest extends FunctionalTestCase
 
         $this->assertResponseStatusCodeSame(401);
         $this->assertSame('Unauthorized access.', $this->client->getResponse()->getContent());
-    }
-
-    /**
-     * @param array<string, mixed> $columns
-     */
-    private function insertProject(array $columns): void
-    {
-        /** @var Connection $connection */
-        $connection = static::getContainer()->get('doctrine.dbal.default_connection');
-        $connection->insert('project', $columns + [
-            'created' => '2023-11-14 22:13:20',
-            'updated' => '2023-11-14 22:13:20',
-        ]);
     }
 }

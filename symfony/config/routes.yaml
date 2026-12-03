@@ -19,3 +19,8 @@ project:
     path: /project/{id}
     methods: [GET]
     controller: App\Controller\ProjectController::getProject
+
+project_import:
+    path: /project/{uuid}
+    methods: [POST]
+    controller: App\Controller\ImportProjectController::importProject
