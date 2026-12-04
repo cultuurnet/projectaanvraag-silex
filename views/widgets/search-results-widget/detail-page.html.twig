@@ -210,7 +210,7 @@
                             {% endif %}
                             {% if (event.booking_info.booking_dates is defined) %}
                                 <li class="cnw_searchresult-detail-date-links">
-                                    <p>{% for link_text in event.booking_info.booking_dates.link_texts %}<strong>{{ link_text }}</strong>{% if not loop.last %}, {% endif %}{% endfor %} {{ 'event_booking_dates_for'| transTo(preferredLanguage) }}</p>
+                                    <p>{% for link_text in event.booking_info.booking_dates.link_texts %}<strong>{{ link_text }}</strong>{% if loop.revindex == 2 %} {{ 'event_or'| transTo(preferredLanguage) }} {% elseif not loop.last %}, {% endif %}{% endfor %} {{ 'event_booking_dates_for'| transTo(preferredLanguage) }}</p>
                                     <ul>
                                         {% for booking_date in event.booking_info.booking_dates.dates %}
                                             <li><a href="{{ booking_date.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="ticket" data-click-tracking-label="{{ event.name }}">{{ booking_date.date }}</a></li>

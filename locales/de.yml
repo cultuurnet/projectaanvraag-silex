@@ -57,6 +57,7 @@ event_price_free: frei
 event_for_available_dates: für verfügbare Termine
 event_waiting_list_intro: "Tragen Sie sich in die <strong>Warteliste</strong> ein für:"
 event_booking_dates_for: "für:"
+event_or: "oder"
 event_booking_link: Plätze reservieren
 facets_show: Verfeinerungen anzeigen
 facets_hide: Verfeinerungen ausblenden
