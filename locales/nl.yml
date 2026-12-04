@@ -56,6 +56,7 @@ event_detail_show_less_dates: Toon minder data
 event_price_free: gratis
 event_for_available_dates: voor beschikbare datums
 event_waiting_list_intro: "Schrijf je in op de <strong>wachtlijst</strong> voor:"
+event_booking_link: Reserveer plaatsen
 facets_show: Toon verfijningen
 facets_hide: Verberg verfijningen
 pager_first: Eerste

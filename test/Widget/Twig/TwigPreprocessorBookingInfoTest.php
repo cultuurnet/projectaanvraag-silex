@@ -62,6 +62,19 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         );
     }
 
+    public function testUsesTheDefaultLinkTextWhenTheEventLinkHasNoText()
+    {
+        $bookingInfo = new BookingInfo();
+        $bookingInfo->setUrl('https://tickets.example');
+        $event = new Event();
+        $event->setBookingInfo($bookingInfo);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => 'https://tickets.example', 'label' => 'Reserveer plaatsen'], $variables['booking_info']['url']);
+    }
+
     /**
      * @dataProvider dateProvider
      */

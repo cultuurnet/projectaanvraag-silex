@@ -8,6 +8,7 @@ use CultuurNet\ProjectAanvraag\Widget\Translation\Service\FilterForKeyWithFallba
 use CultuurNet\ProjectAanvraag\Curatoren\CuratorenClient;
 use CultuurNet\ProjectAanvraag\Uitpas\UitpasClient;
 use CultuurNet\ProjectAanvraag\Widget\AgeFilter\AgeFilterSelection;
+use CultuurNet\SearchV3\ValueObjects\BookingInfo;
 use CultuurNet\SearchV3\ValueObjects\CalendarSummaryFormat;
 use CultuurNet\SearchV3\ValueObjects\CalendarSummaryLanguage;
 use CultuurNet\SearchV3\ValueObjects\Event;
@@ -624,7 +625,7 @@ class TwigPreprocessor
             if ($bookingInfo->getUrl()) {
                 $variables['booking_info']['url'] = [
                    'url' => $bookingInfo->getUrl(),
-                   'label' => ($this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode) !== '') ? $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage()) : $bookingInfo->getUrl(),
+                   'label' => $this->getLinkText($bookingInfo, $event, $langcode),
                 ];
             }
         }
@@ -633,6 +634,13 @@ class TwigPreprocessor
         if (!empty($waitingLists)) {
             $variables['booking_info']['waiting_lists'] = $waitingLists;
         }
+    }
+
+    private function getLinkText(BookingInfo $bookingInfo, Event $event, string $langcode): string
+    {
+        $linkText = $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage());
+
+        return $linkText ?: $this->translateLabel('event_booking_link', 'messages', $langcode);
     }
 
     private function getWaitingLists(Event $event, string $langcode): array
