@@ -276,7 +276,15 @@
                           <p><a href="mailto:{{event.booking_info.email}}">{{ event.booking_info.email }}</a></p>
                       {% endif %}
                       {% if (event.booking_info.url is defined) %}
-                          <p><a href="{{ event.booking_info.url.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="ticket" data-click-tracking-label="{{ event.name }}">{{ event.booking_info.url.label }}</a> </p>
+                          <p><a href="{{ event.booking_info.url.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="ticket" data-click-tracking-label="{{ event.name }}">{{ event.booking_info.url.label }}</a>{% if event.booking_info.waiting_lists is defined %} ({{ 'event_for_available_dates'| transTo(preferredLanguage) }}){% endif %} </p>
+                      {% endif %}
+                      {% if (event.booking_info.waiting_lists is defined) %}
+                          <div class="cnw_searchresult-detail-date-links">
+                              <p>{{ 'event_waiting_list_intro'| transTo(preferredLanguage) | raw }}</p>
+                              {% for waiting_list in event.booking_info.waiting_lists %}
+                                  <p><a href="{{ waiting_list.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="waiting-list" data-click-tracking-label="{{ event.name }}">{{ waiting_list.date }}</a></p>
+                              {% endfor %}
+                          </div>
                       {% endif %}
                     </div>
                   </div>

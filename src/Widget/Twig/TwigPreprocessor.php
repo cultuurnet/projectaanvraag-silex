@@ -628,6 +628,39 @@ class TwigPreprocessor
                 ];
             }
         }
+
+        $waitingLists = $this->getWaitingLists($event, $langcode);
+        if (!empty($waitingLists)) {
+            $variables['booking_info']['waiting_lists'] = $waitingLists;
+        }
+    }
+
+    private function getWaitingLists(Event $event, string $langcode): array
+    {
+        $waitingLists = [];
+        foreach ($event->getSubEvents() as $subEvent) {
+            if (!$this->isSoldOut($subEvent)) {
+                continue;
+            }
+
+            $waitingListUrl = $subEvent->getBookingAvailability()->getWaitingListUrl();
+            if (!$waitingListUrl) {
+                continue;
+            }
+
+            $waitingLists[] = [
+                'date' => $this->formatLocalDateRange($subEvent, $langcode),
+                'url' => $waitingListUrl,
+            ];
+        }
+
+        return $waitingLists;
+    }
+
+    private function isSoldOut(Event $event): bool
+    {
+        return $event->getBookingAvailability() !== null
+            && $event->getBookingAvailability()->getType() === 'Unavailable';
     }
 
     /**

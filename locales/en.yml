@@ -54,6 +54,8 @@ event_detail_share: Share this page
 event_detail_show_all_dates: Show all dates
 event_detail_show_less_dates: Show less dates
 event_price_free: free
+event_for_available_dates: for available dates
+event_waiting_list_intro: "Join the <strong>waiting list</strong> for:"
 facets_show: Show refinements
 facets_hide: Hide refinements
 pager_first: First
