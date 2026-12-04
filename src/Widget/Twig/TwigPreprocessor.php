@@ -1118,6 +1118,54 @@ class TwigPreprocessor
         return (clone $date)->setTimezone(new \DateTimeZone('Europe/Brussels'))->format('H:i');
     }
 
+    private function formatLocalDate(\DateTime $date, string $langcode): string
+    {
+        $localDate = (clone $date)->setTimezone(new \DateTimeZone('Europe/Brussels'));
+        $weekday = $this->translateLabel(strtolower($localDate->format('l')), 'when', $langcode);
+        $month = $this->translateLabel(strtolower($localDate->format('F')), 'when', $langcode);
+
+        return $weekday . ' ' . $localDate->format('j') . ' ' . $month . ' ' . $localDate->format('Y');
+    }
+
+    private function formatLocalDateRange(Event $subEvent, string $langcode): string
+    {
+        $startDate = $this->formatLocalDate($subEvent->getStartDate(), $langcode);
+        $endDate = $this->formatLocalDate($subEvent->getEndDate(), $langcode);
+        $startTime = $this->formatLocalTime($subEvent->getStartDate());
+        $endTime = $this->formatLocalTime($subEvent->getEndDate());
+        $isWholeDay = $startTime === '00:00' && $endTime === '23:59';
+        $isOneDay = $startDate === $endDate;
+
+        if ($isOneDay && $isWholeDay) {
+            return $startDate;
+        }
+
+        if ($isOneDay) {
+            return $startDate . ' ' . $this->translateLabel('time_range', 'when', $langcode, ['%start%' => $startTime, '%end%' => $endTime]);
+        }
+
+        if (!$isWholeDay) {
+            $startDate = $this->translateLabel('date_at_time', 'when', $langcode, ['%date%' => $startDate, '%time%' => $startTime]);
+            $endDate = $this->translateLabel('date_at_time', 'when', $langcode, ['%date%' => $endDate, '%time%' => $endTime]);
+        }
+
+        $dates = [
+            '%start%' => $this->lowercaseWeekday($startDate, $langcode),
+            '%end%' => $this->lowercaseWeekday($endDate, $langcode),
+        ];
+
+        return $this->translateLabel('date_range', 'when', $langcode, $dates);
+    }
+
+    private function lowercaseWeekday(string $date, string $langcode): string
+    {
+        if (!in_array($langcode, ['nl', 'fr'])) {
+            return $date;
+        }
+
+        return mb_strtolower(mb_substr($date, 0, 1)) . mb_substr($date, 1);
+    }
+
     private function formatLocalWeekday(\DateTime $date, string $langcode): string
     {
         $weekday = strtolower((clone $date)->setTimezone(new \DateTimeZone('Europe/Brussels'))->format('l'));
