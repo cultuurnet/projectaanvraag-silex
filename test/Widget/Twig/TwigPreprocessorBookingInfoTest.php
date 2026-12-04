@@ -62,6 +62,52 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         );
     }
 
+    public function testHidesTheTicketLinkWhenEveryDateIsSoldOut()
+    {
+        $subEvents = [$this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Unavailable', 'https://waitinglist-1.example')];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertArrayNotHasKey('url', $variables['booking_info']);
+        $this->assertCount(1, $variables['booking_info']['waiting_lists']);
+    }
+
+    public function testShowsAReservationLinkPerDateWhenTheLinksDiffer()
+    {
+        $subEvents = [
+            $this->withBookingUrl($this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null), 'https://tickets-1.example', 'Reserveer plaatsen'),
+            $this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null),
+            $this->withBookingUrl($this->createSubEvent('2026-07-20T00:00', '2026-07-20T23:59', 'Unavailable', null), 'https://tickets-3.example'),
+        ];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertArrayNotHasKey('url', $variables['booking_info']);
+        $bookingDates = $variables['booking_info']['booking_dates'];
+        $this->assertSame(['Reserveer plaatsen'], $bookingDates['link_texts']);
+        $this->assertSame(['Maandag 6 juli 2026', 'Maandag 13 juli 2026'], array_column($bookingDates['dates'], 'date'));
+        $this->assertSame(['https://tickets-1.example', 'https://tickets.example'], array_column($bookingDates['dates'], 'url'));
+    }
+
+    public function testListsEachLinkTextOnce()
+    {
+        $subEvents = [];
+        foreach (['Koop tickets', 'Schrijf je in', 'Koop tickets'] as $index => $linkText) {
+            $subEvent = $this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null);
+            $subEvents[] = $this->withBookingUrl($subEvent, 'https://tickets-' . $index . '.example', $linkText);
+        }
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertSame(['Koop tickets', 'Schrijf je in'], $variables['booking_info']['booking_dates']['link_texts']);
+    }
+
     public function testUsesTheDefaultLinkTextWhenTheEventLinkHasNoText()
     {
         $bookingInfo = new BookingInfo();
@@ -73,6 +119,52 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
 
         $this->assertSame(['url' => 'https://tickets.example', 'label' => 'Reserveer plaatsen'], $variables['booking_info']['url']);
+    }
+
+    public function testHidesDatesWithoutALinkWhenTheEventHasNoLink()
+    {
+        $subEvents = [
+            $this->withBookingUrl($this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null), 'https://tickets-1.example', 'Koop tickets'),
+            $this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null),
+        ];
+        $event = new Event();
+        $event->setSubEvents($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertArrayNotHasKey('url', $variables['booking_info']);
+        $this->assertSame(['Maandag 6 juli 2026'], array_column($variables['booking_info']['booking_dates']['dates'], 'date'));
+    }
+
+    public function testPrefersTheDateLinkOverTheEventLink()
+    {
+        $subEvents = [
+            $this->withBookingUrl($this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null), 'https://tickets-1.example', 'Koop tickets'),
+            $this->withBookingUrl($this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null), 'https://tickets-1.example', 'Koop tickets'),
+        ];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => 'https://tickets-1.example', 'label' => 'Koop tickets'], $variables['booking_info']['url']);
+        $this->assertArrayNotHasKey('booking_dates', $variables['booking_info']);
+    }
+
+    public function testFallsBackToTheEventLinkWhenNoDateHasALink()
+    {
+        $subEvents = [
+            $this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null),
+            $this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null),
+        ];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => 'https://tickets.example', 'label' => 'Reserveer plaatsen'], $variables['booking_info']['url']);
+        $this->assertArrayNotHasKey('booking_dates', $variables['booking_info']);
     }
 
     /**
@@ -136,6 +228,18 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         $subEvent->setStartDate(new \DateTime($start, $brussels));
         $subEvent->setEndDate(new \DateTime($end, $brussels));
         $subEvent->setBookingAvailability(new BookingAvailability($availability, $waitingListUrl));
+
+        return $subEvent;
+    }
+
+    private function withBookingUrl(Event $subEvent, string $url, ?string $label = null): Event
+    {
+        $bookingInfo = new BookingInfo();
+        $bookingInfo->setUrl($url);
+        if ($label) {
+            $bookingInfo->setUrlLabel(new TranslatedString(['nl' => $label]));
+        }
+        $subEvent->setBookingInfo($bookingInfo);
 
         return $subEvent;
     }

@@ -56,6 +56,7 @@ event_detail_show_less_dates: Show less dates
 event_price_free: free
 event_for_available_dates: for available dates
 event_waiting_list_intro: "Join the <strong>waiting list</strong> for:"
+event_booking_dates_for: "for:"
 event_booking_link: Reserve seats
 facets_show: Show refinements
 facets_hide: Hide refinements

@@ -56,6 +56,7 @@ event_detail_show_less_dates: Afficher moins de dates
 event_price_free: gratuit
 event_for_available_dates: pour les dates disponibles
 event_waiting_list_intro: "Inscrivez-vous sur la <strong>liste d'attente</strong> pour :"
+event_booking_dates_for: "pour :"
 event_booking_link: Réserver des places
 facets_show: Affiner la sélection
 facets_hide: Masquer la sélection

@@ -208,6 +208,16 @@
                             {% if (event.booking_info.url is defined) %}
                                 <li><a href="{{ event.booking_info.url.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="ticket" data-click-tracking-label="{{ event.name }}">{{ event.booking_info.url.label }}</a>{% if event.booking_info.waiting_lists is defined %} ({{ 'event_for_available_dates'| transTo(preferredLanguage) }}){% endif %} </li>
                             {% endif %}
+                            {% if (event.booking_info.booking_dates is defined) %}
+                                <li class="cnw_searchresult-detail-date-links">
+                                    <p>{% for link_text in event.booking_info.booking_dates.link_texts %}<strong>{{ link_text }}</strong>{% if not loop.last %}, {% endif %}{% endfor %} {{ 'event_booking_dates_for'| transTo(preferredLanguage) }}</p>
+                                    <ul>
+                                        {% for booking_date in event.booking_info.booking_dates.dates %}
+                                            <li><a href="{{ booking_date.url }}" target="_blank" data-click-tracking-category="detail" data-click-tracking-action="ticket" data-click-tracking-label="{{ event.name }}">{{ booking_date.date }}</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% endif %}
                             {% if (event.booking_info.waiting_lists is defined) %}
                                 <li class="cnw_searchresult-detail-date-links">
                                     <p>{{ 'event_waiting_list_intro'| transTo(preferredLanguage) | raw }}</p>
