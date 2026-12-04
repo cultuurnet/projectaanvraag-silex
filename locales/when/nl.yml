@@ -21,3 +21,18 @@ thursday_short: Do
 friday_short: Vr
 saturday_short: Za
 sunday_short: Zo
+january: januari
+february: februari
+march: maart
+april: april
+may: mei
+june: juni
+july: juli
+august: augustus
+september: september
+october: oktober
+november: november
+december: december
+date_range: "Van %start% tot en met %end%"
+time_range: "van %start% tot %end%"
+date_at_time: "%date% om %time%"

@@ -21,3 +21,18 @@ thursday_short: Do
 friday_short: Fr
 saturday_short: Sa
 sunday_short: So
+january: Januar
+february: Februar
+march: März
+april: April
+may: Mai
+june: Juni
+july: Juli
+august: August
+september: September
+october: Oktober
+november: November
+december: Dezember
+date_range: "Von %start% bis %end%"
+time_range: "von %start% bis %end%"
+date_at_time: "%date% um %time%"
