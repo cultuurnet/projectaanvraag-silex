@@ -29,6 +29,11 @@ security:
             pattern: ^/upload$
             methods: [POST]
             security: false
+        open_project:
+            # publiq-platform sends users here with an id token, to log them in.
+            pattern: ^/project/[^/]+/widget/$
+            methods: [GET]
+            security: false
         widget_render:
             # Customer websites and the widget builder preview load widgets without a login, like on Silex.
             pattern: ^/widgets/api/render/

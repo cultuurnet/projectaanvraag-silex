@@ -124,3 +124,8 @@ upload:
     defaults:
         # The Silex names, see App\Sentry\UnusedRouteReporter.
         _unused_route: { route: POST_upload, controller: 'upload_controller:upload' }
+
+open_project:
+    path: /project/{uuid}/widget/
+    methods: [GET]
+    controller: App\Controller\OpenProjectController::openProject

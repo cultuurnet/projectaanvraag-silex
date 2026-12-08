@@ -61,6 +61,14 @@ Rendering widgets (draft preview, public rendering, layout JS) is done by the Si
 
 The open-project route comes last because it writes the session objects that the remaining Silex routes need for login.
 
+After PR 14, Silex only handles the routes that PR 2 reports to Sentry as possibly unused (the project list and
+management routes, coupons, integration types, the home page, the widget search example, the CultureFeed OAuth
+login and `POST /project/{uuid}/` with a trailing slash). PR 15 removes them once Sentry has confirmed that
+nobody calls them.
+
+Opening a project stores the same session values as Silex (`culturefeed_minimal_user` as a serialized
+`CultuurNet\Auth\User` and `id_token`, see `App\Security\SessionLogin`), so Silex still recognizes the login.
+
 ## Deliberate differences from Silex
 
 - `GET /project/{id}` returns the project as stored in MySQL. Silex also merged in the data of the project's
