@@ -85,6 +85,11 @@ services:
             $webDirectory: '%kernel.project_dir%/../web'
             $legacyHost: '%legacy.legacy_host%'
 
+    App\Controller\ShareProxyController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $disableSocialSharing: '%legacy.disable_social_sharing%'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

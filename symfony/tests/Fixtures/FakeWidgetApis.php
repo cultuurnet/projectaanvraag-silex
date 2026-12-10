@@ -17,6 +17,16 @@ final class FakeWidgetApis
      */
     private array $requests = [];
 
+    private string $searchResponse = 'search.json';
+
+    /**
+     * The file in Fixtures/widget_render that the search API answers with.
+     */
+    public function setSearchResponse(string $file): void
+    {
+        $this->searchResponse = $file;
+    }
+
     /**
      * @param array<string, mixed> $options
      */
@@ -31,7 +41,7 @@ final class FakeWidgetApis
         $this->requests[] = ['url' => (string) $request->getUri(), 'headers' => $headers];
 
         if (strpos($request->getUri()->getHost(), 'search') !== false) {
-            $body = (string) file_get_contents(__DIR__ . '/widget_render/search.json');
+            $body = (string) file_get_contents(__DIR__ . '/widget_render/' . $this->searchResponse);
 
             return Create::promiseFor(new Response(200, ['Content-Type' => 'application/ld+json'], $body));
         }

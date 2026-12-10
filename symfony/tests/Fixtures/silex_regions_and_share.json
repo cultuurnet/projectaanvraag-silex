@@ -1,0 +1,114 @@
+{
+    "regions_zele": {
+        "url": "http://localhost/widgets/autocomplete/regions/Zele",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "{\"nis-42028\":\"Zele + deelgemeenten\",\"nis-42028A\":\"Zele (Zele)\",\"nis-71020B\":\"Zelem (Halen)\",\"nis-41027E\":\"Woubrechtegem (Herzele)\",\"nis-51017C\":\"Lahamaide (Elzele)\",\"nis-51017A\":\"Ellezelles (Elzele)\",\"nis-51017B\":\"Wodecq (Elzele)\",\"nis-51017\":\"Elzele + deelgemeenten\",\"nis-41034B\":\"Wanzele (Lede)\",\"nis-44052F\":\"Gijzenzele (Oosterzele)\"}",
+        "requests": []
+    },
+    "regions_gent_jsonp": {
+        "url": "http://localhost/widgets/autocomplete/regions/gent?callback=jQuery1",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "/**/jQuery1({\"reg-gent\":\"Regio Gent\",\"nis-44021\":\"Gent + deelgemeenten\",\"nis-44021-Z\":\"Gent (Gent)\",\"nis-25117D\":\"Gentinnes (Chastre)\",\"nis-44021F\":\"Gentbrugge (Gent)\",\"nis-44021D-III\":\"Desteldonk (Gent)\",\"nis-44021D-IV\":\"Oostakker (Gent)\",\"nis-44021D-I\":\"Sint-Kruis-Winkel (Gent)\",\"nis-44021E\":\"Sint-Amandsberg (Gent)\",\"nis-44021D-II\":\"Mendonk (Gent)\"});",
+        "requests": []
+    },
+    "regions_limburg": {
+        "url": "http://localhost/widgets/autocomplete/regions/limburg",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "{\"nis-70000\":\"Provincie Limburg\",\"nis-63046\":\"Limburg + deelgemeenten\",\"nis-63046A\":\"Limbourg (Limburg)\",\"nis-63046B\":\"Bilstain (Limburg)\",\"nis-63046C\":\"Go\\u00e9 (Limburg)\",\"reg-limburgse-kempen\":\"Regio Limburgse Kempen\"}",
+        "requests": []
+    },
+    "regions_in_french": {
+        "url": "http://localhost/widgets/autocomplete/regions/liège/fr",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "{\"nis-62063-Z\":\"Li\\u00e8ge (Li\\u00e8ge)\",\"nis-62063\":\"Li\\u00e8ge + sous-municipalit\\u00e9s\",\"nis-62063E\":\"Bressoux (Li\\u00e8ge)\",\"nis-60000\":\"Province de Li\\u00e8ge\"}",
+        "requests": []
+    },
+    "regions_in_english": {
+        "url": "http://localhost/widgets/autocomplete/regions/gent/en",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "{\"nis-44021L\":\"Mariakerke (Gent)\",\"nis-62079C\":\"Hermalle-sous-Argenteau (Oupeye)\",\"nis-62108C\":\"Argenteau (Wezet)\"}",
+        "requests": []
+    },
+    "regions_without_matches": {
+        "url": "http://localhost/widgets/autocomplete/regions/xyz",
+        "search": null,
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "[]",
+        "requests": []
+    },
+    "share_with_origin": {
+        "url": "http://localhost/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5?origin=https%3A%2F%2Fwww.example.com%2Fagenda%3Fcdbid%3D7438ac58&utm=x",
+        "search": "widget_render/search.json",
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "<!DOCTYPE html>\n<html lang=\"nl\" class=\" td-md-is-os-x td-md-is-chrome\"><!--<![endif]--><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <title>Het zwijn en de vlinder - De rui</title>\n    <meta name=\"title\" content=\"Het zwijn en de vlinder - De rui\">\n    <meta name=\"description\" content=\"In de vitrine van Constant toont Jen Debauche, vergezeld door Elsa Rossler, een atlas van terminologieën die een persoonlijke ontologie voorstelt waanzin, zorg en psychiatrie.\n\n&quot;Ik werkte voor de Europese Commissie, ik leidde een seminar in Portugal, ik sliep 3 uur per dag. Op een ochtend, in plaats van naar mijn kantoor te gaan, kocht ik een bijl en bracht deze mee voor de directrice van de afdeling die me inhuurde...&quot; Bruno vertelt rustig over deze episode van zijn leven, hij kwam er uit. Niemand is veilig voor een stap door de spiegel naar het land van de gekte. De aangrijpende en fascinerende getuigenissen van deze klankcreatie dompelen ons onder in een intens fictief materiaal. Ziekte is niet alleen lijden, het is ook materie die leidt tot bevraging, uitvinden en reflectie.\n\nJe bent van harte welkom voor een (Corona-proof) collectieve luistersessie van de twee radiodocumentaires: Le sanglier et le papillon en La mue op 30 januari 2021 van 19u tot 21u30 in De PIanofabriek, Fortstraat 35, 1060 Sint-Gillis. Deze sessie is in het Frans.\n\nDe plaatsen zijn beperkt.  Reserveringen per email aan: donatella@constantvzw.org\">\n    <meta property=\"og:title\" content=\"Het zwijn en de vlinder - De rui\">\n    <meta property=\"og:url\" content=\"http://localhost/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5?origin=https%3A%2F%2Fwww.example.com%2Fagenda%3Fcdbid%3D7438ac58&amp;utm=x\">\n    <meta property=\"og:description\" content=\"In de vitrine van Constant toont Jen Debauche, vergezeld door Elsa Rossler, een atlas van terminologieën die een persoonlijke ontologie voorstelt waanzin, zorg en psychiatrie.\n\n&quot;Ik werkte voor de Europese Commissie, ik leidde een seminar in Portugal, ik sliep 3 uur per dag. Op een ochtend, in plaats van naar mijn kantoor te gaan, kocht ik een bijl en bracht deze mee voor de directrice van de afdeling die me inhuurde...&quot; Bruno vertelt rustig over deze episode van zijn leven, hij kwam er uit. Niemand is veilig voor een stap door de spiegel naar het land van de gekte. De aangrijpende en fascinerende getuigenissen van deze klankcreatie dompelen ons onder in een intens fictief materiaal. Ziekte is niet alleen lijden, het is ook materie die leidt tot bevraging, uitvinden en reflectie.\n\nJe bent van harte welkom voor een (Corona-proof) collectieve luistersessie van de twee radiodocumentaires: Le sanglier et le papillon en La mue op 30 januari 2021 van 19u tot 21u30 in De PIanofabriek, Fortstraat 35, 1060 Sint-Gillis. Deze sessie is in het Frans.\n\nDe plaatsen zijn beperkt.  Reserveringen per email aan: donatella@constantvzw.org\">\n    <meta property=\"og:image\" content=\"https://io.uitdatabank.be/images/e65ef366-65a0-4172-a0fe-6844655ad6b9.jpeg\">\n    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <script>\n        window.location.replace('https://www.example.com/agenda?cdbid=7438ac58');\n    </script>\n</head>\n<body>\n    <noscript>\n        <a href=\"https://www.example.com/agenda?cdbid=7438ac58\">Ga door naar de site</a>\n    </noscript>\n</body>\n</html>",
+        "requests": [
+            {
+                "url": "https://search.example/events?audienceType=%2A&addressCountry=%2A&availableTo=%2A&availableFrom=%2A&q=id%3A7438ac58-fb2b-4ddc-bbda-d2d3d61681c5&embed=1",
+                "headers": {
+                    "X-Api-Key": "default-live-key",
+                    "X-Client-Properties": "cluster|widgets, cluster|snowplow"
+                }
+            }
+        ]
+    },
+    "share_without_origin": {
+        "url": "http://localhost/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5",
+        "search": "widget_render/search.json",
+        "disable_social_sharing": false,
+        "status": 200,
+        "body": "<!DOCTYPE html>\n<html lang=\"nl\" class=\" td-md-is-os-x td-md-is-chrome\"><!--<![endif]--><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <title>Het zwijn en de vlinder - De rui</title>\n    <meta name=\"title\" content=\"Het zwijn en de vlinder - De rui\">\n    <meta name=\"description\" content=\"In de vitrine van Constant toont Jen Debauche, vergezeld door Elsa Rossler, een atlas van terminologieën die een persoonlijke ontologie voorstelt waanzin, zorg en psychiatrie.\n\n&quot;Ik werkte voor de Europese Commissie, ik leidde een seminar in Portugal, ik sliep 3 uur per dag. Op een ochtend, in plaats van naar mijn kantoor te gaan, kocht ik een bijl en bracht deze mee voor de directrice van de afdeling die me inhuurde...&quot; Bruno vertelt rustig over deze episode van zijn leven, hij kwam er uit. Niemand is veilig voor een stap door de spiegel naar het land van de gekte. De aangrijpende en fascinerende getuigenissen van deze klankcreatie dompelen ons onder in een intens fictief materiaal. Ziekte is niet alleen lijden, het is ook materie die leidt tot bevraging, uitvinden en reflectie.\n\nJe bent van harte welkom voor een (Corona-proof) collectieve luistersessie van de twee radiodocumentaires: Le sanglier et le papillon en La mue op 30 januari 2021 van 19u tot 21u30 in De PIanofabriek, Fortstraat 35, 1060 Sint-Gillis. Deze sessie is in het Frans.\n\nDe plaatsen zijn beperkt.  Reserveringen per email aan: donatella@constantvzw.org\">\n    <meta property=\"og:title\" content=\"Het zwijn en de vlinder - De rui\">\n    <meta property=\"og:url\" content=\"http://localhost/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5\">\n    <meta property=\"og:description\" content=\"In de vitrine van Constant toont Jen Debauche, vergezeld door Elsa Rossler, een atlas van terminologieën die een persoonlijke ontologie voorstelt waanzin, zorg en psychiatrie.\n\n&quot;Ik werkte voor de Europese Commissie, ik leidde een seminar in Portugal, ik sliep 3 uur per dag. Op een ochtend, in plaats van naar mijn kantoor te gaan, kocht ik een bijl en bracht deze mee voor de directrice van de afdeling die me inhuurde...&quot; Bruno vertelt rustig over deze episode van zijn leven, hij kwam er uit. Niemand is veilig voor een stap door de spiegel naar het land van de gekte. De aangrijpende en fascinerende getuigenissen van deze klankcreatie dompelen ons onder in een intens fictief materiaal. Ziekte is niet alleen lijden, het is ook materie die leidt tot bevraging, uitvinden en reflectie.\n\nJe bent van harte welkom voor een (Corona-proof) collectieve luistersessie van de twee radiodocumentaires: Le sanglier et le papillon en La mue op 30 januari 2021 van 19u tot 21u30 in De PIanofabriek, Fortstraat 35, 1060 Sint-Gillis. Deze sessie is in het Frans.\n\nDe plaatsen zijn beperkt.  Reserveringen per email aan: donatella@constantvzw.org\">\n    <meta property=\"og:image\" content=\"https://io.uitdatabank.be/images/e65ef366-65a0-4172-a0fe-6844655ad6b9.jpeg\">\n    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <script>\n        window.location.replace('');\n    </script>\n</head>\n<body>\n    <noscript>\n        <a href=\"\">Ga door naar de site</a>\n    </noscript>\n</body>\n</html>",
+        "requests": [
+            {
+                "url": "https://search.example/events?audienceType=%2A&addressCountry=%2A&availableTo=%2A&availableFrom=%2A&q=id%3A7438ac58-fb2b-4ddc-bbda-d2d3d61681c5&embed=1",
+                "headers": {
+                    "X-Api-Key": "default-live-key",
+                    "X-Client-Properties": "cluster|widgets, cluster|snowplow"
+                }
+            }
+        ]
+    },
+    "share_disabled": {
+        "url": "http://localhost/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5",
+        "search": "widget_render/search.json",
+        "disable_social_sharing": true,
+        "status": 404,
+        "body": "",
+        "requests": [
+            {
+                "url": "https://search.example/events?audienceType=%2A&addressCountry=%2A&availableTo=%2A&availableFrom=%2A&q=id%3A7438ac58-fb2b-4ddc-bbda-d2d3d61681c5&embed=1",
+                "headers": {
+                    "X-Api-Key": "default-live-key",
+                    "X-Client-Properties": "cluster|widgets, cluster|snowplow"
+                }
+            }
+        ]
+    },
+    "share_not_found": {
+        "url": "http://localhost/event/unknown",
+        "search": "widget_render/search_empty.json",
+        "disable_social_sharing": false,
+        "status": 404,
+        "message": "No offer found for given cbid",
+        "requests": [
+            {
+                "url": "https://search.example/events?audienceType=%2A&addressCountry=%2A&availableTo=%2A&availableFrom=%2A&q=id%3Aunknown&embed=1",
+                "headers": {
+                    "X-Api-Key": "default-live-key",
+                    "X-Client-Properties": "cluster|widgets, cluster|snowplow"
+                }
+            }
+        ]
+    }
+}

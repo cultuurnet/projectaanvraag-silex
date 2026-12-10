@@ -19,6 +19,11 @@ security:
             pattern: ^/widgets/layout/
             methods: [GET]
             security: false
+        widget_public:
+            # The region autocomplete of the search form and the share page of events, without a login like on Silex.
+            pattern: ^/(widgets/autocomplete/regions/|event/)
+            methods: [GET]
+            security: false
         widget_render:
             # Customer websites and the widget builder preview load widgets without a login, like on Silex.
             pattern: ^/widgets/api/render/

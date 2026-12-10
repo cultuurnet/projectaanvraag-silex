@@ -38,6 +38,9 @@ final class SymfonyRoutesTest extends TestCase
             'css stats' => ['GET', '/widgets/api/css-stats?url=https%3A%2F%2Fwww.example.com'],
             'layout javascript' => ['GET', '/widgets/layout/a1b2c3.js'],
             'layout javascript of the current version' => ['GET', '/widgets/layout/v3/a1b2c3.js'],
+            'region autocomplete' => ['GET', '/widgets/autocomplete/regions/gent'],
+            'region autocomplete in a language' => ['GET', '/widgets/autocomplete/regions/li%C3%A8ge/fr?callback=cb'],
+            'share page' => ['GET', '/event/7438ac58-fb2b-4ddc-bbda-d2d3d61681c5?origin=https%3A%2F%2Fx.be'],
             'widget pages' => ['GET', '/widgets/api/project/42/widget-page'],
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
@@ -87,6 +90,8 @@ final class SymfonyRoutesTest extends TestCase
             'other widget page action' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/copy'],
             'other render route' => ['GET', '/widgets/api/render/a1b2c3/w1/print'],
             'layout css' => ['GET', '/widgets/layout/a1b2c3.css'],
+            'region autocomplete without a search' => ['GET', '/widgets/autocomplete/regions/'],
+            'event list' => ['GET', '/event/'],
             'layout javascript in another folder' => ['GET', '/widgets/layout/v2/a1b2c3.js'],
             'tips embed without cdbid' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/'],
         ];
