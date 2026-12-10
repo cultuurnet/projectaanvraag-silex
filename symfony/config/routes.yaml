@@ -4,3 +4,13 @@ health:
     path: /symfony/health
     methods: [GET]
     controller: App\Controller\HealthController
+
+uitid_user:
+    path: /uitid/user
+    methods: [GET]
+    controller: App\Controller\UserController::getUser
+
+uitid_logout:
+    path: /uitid/logout
+    methods: [GET]
+    controller: App\Controller\UserController::logout

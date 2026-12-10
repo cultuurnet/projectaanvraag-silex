@@ -1,0 +1,6 @@
+user_roles:
+    administrator:
+        - 'auth0|admin'
+    editor:
+        - 'auth0|admin'
+        - 'auth0|editor'

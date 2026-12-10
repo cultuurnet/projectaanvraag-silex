@@ -17,6 +17,8 @@ final class SymfonyRoutes
     private const ROUTES = [
         'GET' => [
             '#^/symfony/health$#',
+            '#^/uitid/user$#',
+            '#^/uitid/logout$#',
         ],
     ];
 

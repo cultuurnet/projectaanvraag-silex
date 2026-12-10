@@ -34,6 +34,7 @@ class Kernel extends BaseKernel
         $container->import('../config/{packages}/*.yaml');
         $container->import('../config/{packages}/' . $this->environment . '/*.yaml');
         $container->import('../config/services.yaml');
+        $container->import('../config/{services}_' . $this->environment . '.yaml');
     }
 
     protected function configureRoutes(RoutingConfigurator $routes): void
@@ -57,6 +58,9 @@ class Kernel extends BaseKernel
             $config = Yaml::parse($contents) ?: [];
         }
 
+        $builder->setParameter('legacy.platform_host', $config['platform_host'] ?? 'http://localhost');
+        $builder->setParameter('legacy.cors.origins', $config['cors']['origins'] ?? []);
+        $builder->setParameter('legacy.user_roles_path', dirname($this->getProjectDir()) . '/user_roles.yml');
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

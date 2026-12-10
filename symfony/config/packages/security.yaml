@@ -1,0 +1,18 @@
+security:
+    enable_authenticator_manager: true
+
+    providers:
+        legacy_session:
+            id: App\Security\UserProvider
+
+    firewalls:
+        public:
+            pattern: ^/symfony/health$
+            security: false
+        main:
+            # Silex keeps the login in the shared PHP session. Symfony reads it on every request and never
+            # writes its own security token to that session.
+            stateless: true
+            provider: legacy_session
+            custom_authenticators:
+                - App\Security\LegacySessionAuthenticator

@@ -1,0 +1,8 @@
+parameters:
+    legacy.platform_host: 'https://platform.test'
+    legacy.cors.origins: ['http://localhost:9000', 'https://*.example.com']
+    legacy.user_roles_path: '%kernel.project_dir%/tests/Fixtures/user_roles.yml'
+
+services:
+    App\Tests\Fixtures\FakePlatform:
+        public: true

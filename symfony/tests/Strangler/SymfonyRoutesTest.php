@@ -27,6 +27,9 @@ final class SymfonyRoutesTest extends TestCase
             'CORS preflight' => ['OPTIONS', '/symfony/health'],
             'query string is ignored' => ['GET', '/symfony/health?foo=bar'],
             'absolute URI' => ['GET', 'https://example.com/symfony/health'],
+            'user' => ['GET', '/uitid/user'],
+            'logout' => ['GET', '/uitid/logout'],
+            'user preflight' => ['OPTIONS', '/uitid/user'],
         ];
     }
 
@@ -48,6 +51,8 @@ final class SymfonyRoutesTest extends TestCase
             'trailing slash' => ['GET', '/symfony/health/'],
             'prefix only' => ['GET', '/symfony/healthcheck'],
             'not ported' => ['GET', '/project/123'],
+            'user with another method' => ['POST', '/uitid/user'],
+            'legacy OAuth login' => ['GET', '/culturefeed/oauth/connect'],
             'root' => ['GET', '/'],
             'empty' => ['GET', ''],
         ];
