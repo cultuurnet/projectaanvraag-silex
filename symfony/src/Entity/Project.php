@@ -220,6 +220,16 @@ class Project implements JsonSerializable
         return $this->platformUuid;
     }
 
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function getLiveConsumerKey(): ?string
+    {
+        return $this->liveConsumerKey;
+    }
+
     public function getStatus(): string
     {
         return $this->status;

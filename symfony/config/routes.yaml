@@ -94,3 +94,13 @@ widget_render_tips_embed:
     path: /widgets/api/render/{widgetPage}/{widgetId}/tips-embed/{cdbid}
     methods: [GET]
     controller: App\Controller\RenderWidgetController::renderTipsEmbed
+
+widget_layout:
+    path: /widgets/layout/{widgetPage}.js
+    methods: [GET]
+    controller: App\Controller\WidgetLayoutController::renderPage
+
+widget_layout_current:
+    path: /widgets/layout/v3/{widgetPage}.js
+    methods: [GET]
+    controller: App\Controller\WidgetLayoutController::renderPageForceCurrent

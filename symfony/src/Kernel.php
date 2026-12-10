@@ -109,6 +109,8 @@ class Kernel extends BaseKernel
         ]);
         $builder->setParameter('legacy.rabbitmq.exchange', (string) ($rabbitmq['exchange'] ?? ''));
         $builder->setParameter('legacy.rabbitmq.disable_delay', (bool) ($rabbitmq['disable_delay'] ?? false));
+        // Serves the javascript of version 2 widget pages.
+        $builder->setParameter('legacy.legacy_host', (string) ($config['legacy_host'] ?? ''));
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

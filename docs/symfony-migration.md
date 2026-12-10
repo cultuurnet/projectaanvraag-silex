@@ -29,6 +29,7 @@ Rendering widgets (draft preview, public rendering, layout JS) is done by the Si
 - `App\LegacyWidget\LegacyWidgetContainerFactory` builds a Pimple container with the same Silex service providers (`WidgetServiceProvider`, the search, UiTPAS and Curatoren API providers, `CacheProvider`) and the settings from `config.yml`. It uses the Silex `cache/` directory, so `projectaanvraag:cache-clear` still empties it.
 - Changes in `src/Widget` therefore change both apps. Keep that code compatible with Symfony 3.4 (Silex) and 5.4: e.g. the translator is passed without a type, because the two versions have different interfaces.
 - The tests in `symfony/tests/Controller/RenderWidgetControllerTest.php` compare the output with responses the real Silex app gave for the same pages and search API answers.
+- The layout javascript (`/widgets/layout[/v3]/{id}.js`) is still cached as files in `web/widgets/layout`, shared by both apps. Saving or publishing a page removes `{id}.js` but not `v3/{id}.js`, like in Silex.
 - Rewriting this code (and dropping Twig 2, Pimple and Guzzle 3) belongs to the PHP 8 upgrade, after Silex is gone.
 
 ## Porting a feature (one PR per feature)

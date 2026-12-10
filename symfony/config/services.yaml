@@ -79,6 +79,12 @@ services:
             $exchange: '%legacy.rabbitmq.exchange%'
             $disableDelay: '%legacy.rabbitmq.disable_delay%'
 
+    App\Controller\WidgetLayoutController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $webDirectory: '%kernel.project_dir%/../web'
+            $legacyHost: '%legacy.legacy_host%'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

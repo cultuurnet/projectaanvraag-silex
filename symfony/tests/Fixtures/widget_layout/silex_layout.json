@@ -1,0 +1,57 @@
+{
+    "current_page": {
+        "url": "http://localhost/widgets/layout/page-3.js",
+        "referer": null,
+        "existing": {},
+        "content_sha256": "3b50cffd930bc7f995877c777ba230ba00447b344c8e981bdcaea409660fe3d0",
+        "content_length": 72963,
+        "files": {
+            "page-3.js": "3b50cffd930bc7f995877c777ba230ba00447b344c8e981bdcaea409660fe3d0",
+            "page-3.css": "312108a8f1daca52458b9967b06975d849f274e9579fb9f1ea7b37f8fc799963"
+        }
+    },
+    "cached_page": {
+        "url": "http://localhost/widgets/layout/page-3.js",
+        "referer": null,
+        "existing": {
+            "page-3.js": "/* cached */"
+        },
+        "content_sha256": "ddb183be37ee28ca209e030e2af893ac3ce290242dbe3a68838e40d7421bb480",
+        "content_length": 12,
+        "files": {
+            "page-3.js": "ddb183be37ee28ca209e030e2af893ac3ce290242dbe3a68838e40d7421bb480"
+        }
+    },
+    "version_2_from_the_legacy_host": {
+        "url": "http://localhost/widgets/layout/page-4.js",
+        "referer": null,
+        "existing": {},
+        "content_sha256": "d4de8000b26742f461ba67756bc40fa320dc6790deab5c260ab1caa651e61ab4",
+        "content_length": 52,
+        "files": {
+            "page-4.js": "d4de8000b26742f461ba67756bc40fa320dc6790deab5c260ab1caa651e61ab4"
+        }
+    },
+    "version_2_on_the_v3_route": {
+        "url": "https://widgets.example/widgets/layout/v3/page-4.js",
+        "referer": null,
+        "existing": {},
+        "content_sha256": "04bfe229d74497f3d6801f3762f124ff4ab6ded137bed2c8bb4127d95c3be0ab",
+        "content_length": 73006,
+        "files": {
+            "page-4.css": "f5fbf148249ad1ba73d8ef2dd06c650c693435228d6ea0727720996bfe9d8fb1",
+            "v3/page-4.js": "04bfe229d74497f3d6801f3762f124ff4ab6ded137bed2c8bb4127d95c3be0ab"
+        }
+    },
+    "version_2_with_force_current_referer": {
+        "url": "http://localhost/widgets/layout/page-4.js",
+        "referer": "https://www.example.com/agenda?forceCurrent=true",
+        "existing": {},
+        "content_sha256": "f55eb6893c39e1596aa8ecadb49030adde92389c244afa507a75390c27f33413",
+        "content_length": 72964,
+        "files": {
+            "page-4.js": "f55eb6893c39e1596aa8ecadb49030adde92389c244afa507a75390c27f33413",
+            "page-4.css": "f5fbf148249ad1ba73d8ef2dd06c650c693435228d6ea0727720996bfe9d8fb1"
+        }
+    }
+}

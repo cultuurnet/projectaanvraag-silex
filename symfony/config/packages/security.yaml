@@ -14,6 +14,11 @@ security:
             pattern: ^/project/[^/]+$
             methods: [POST]
             security: false
+        widget_layout:
+            # The javascript that customer websites embed, without a login like on Silex.
+            pattern: ^/widgets/layout/
+            methods: [GET]
+            security: false
         widget_render:
             # Customer websites and the widget builder preview load widgets without a login, like on Silex.
             pattern: ^/widgets/api/render/

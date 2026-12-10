@@ -36,6 +36,8 @@ final class SymfonyRoutesTest extends TestCase
             'preflight with a lowercase method' => ['OPTIONS', '/project/42', 'get'],
             'widget types' => ['GET', '/widgets/api/widget-types'],
             'css stats' => ['GET', '/widgets/api/css-stats?url=https%3A%2F%2Fwww.example.com'],
+            'layout javascript' => ['GET', '/widgets/layout/a1b2c3.js'],
+            'layout javascript of the current version' => ['GET', '/widgets/layout/v3/a1b2c3.js'],
             'widget pages' => ['GET', '/widgets/api/project/42/widget-page'],
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
@@ -84,6 +86,8 @@ final class SymfonyRoutesTest extends TestCase
             'widget page with a trailing slash' => ['PUT', '/widgets/api/project/42/widget-page/'],
             'other widget page action' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/copy'],
             'other render route' => ['GET', '/widgets/api/render/a1b2c3/w1/print'],
+            'layout css' => ['GET', '/widgets/layout/a1b2c3.css'],
+            'layout javascript in another folder' => ['GET', '/widgets/layout/v2/a1b2c3.js'],
             'tips embed without cdbid' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/'],
         ];
     }
