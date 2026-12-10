@@ -1,0 +1,104 @@
+[
+    [
+        "queue_declare",
+        [
+            "projectaanvraag_failed",
+            false,
+            true,
+            false,
+            false,
+            false,
+            {
+                "routing_keys": [
+                    "projectaanvraag_failed"
+                ]
+            },
+            null
+        ]
+    ],
+    [
+        "queue_bind",
+        [
+            "projectaanvraag_failed",
+            "main_exchange",
+            "projectaanvraag_failed",
+            false,
+            [],
+            null
+        ]
+    ],
+    [
+        "exchange_declare",
+        [
+            "main_exchange",
+            "x-delayed-message",
+            false,
+            true,
+            false,
+            false,
+            false,
+            {
+                "x-delayed-type": "direct"
+            },
+            null
+        ]
+    ],
+    [
+        "queue_declare",
+        [
+            "projectaanvraag",
+            false,
+            true,
+            false,
+            false,
+            false,
+            null,
+            null
+        ]
+    ],
+    [
+        "queue_bind",
+        [
+            "projectaanvraag",
+            "main_exchange",
+            "asynchronous_commands",
+            false,
+            [],
+            null
+        ]
+    ],
+    [
+        "basic_publish",
+        {
+            "body": "{\"message_type\":\"CultuurNet\\\\ProjectAanvraag\\\\ArticleLinker\\\\Event\\\\ArticleLinkCreated\",\"serialized_message\":\"{\\\"attempts\\\":null,\\\"delay\\\":5,\\\"cdbid\\\":\\\"a1b2-c3\\\",\\\"url\\\":\\\"https:\\\\\\/\\\\\\/www.example.com\\\\\\/agenda?cdbid=abc&taal=fr\\\",\\\"project_active\\\":null}\"}",
+            "properties": {
+                "content_type": "text/plain",
+                "delivery_mode": 2,
+                "application_headers": {
+                    "x-delay": 5
+                }
+            },
+            "exchange": "main_exchange",
+            "routing_key": "asynchronous_commands",
+            "mandatory": false,
+            "immediate": false
+        }
+    ],
+    [
+        "basic_publish",
+        {
+            "body": "{\"message_type\":\"CultuurNet\\\\ProjectAanvraag\\\\ArticleLinker\\\\Event\\\\ArticleLinkCreated\",\"serialized_message\":\"{\\\"attempts\\\":null,\\\"delay\\\":5,\\\"cdbid\\\":\\\"d4e5-f6\\\",\\\"url\\\":\\\"https:\\\\\\/\\\\\\/www.example.com\\\\\\/agenda?cdbid=abc&taal=fr\\\",\\\"project_active\\\":null}\"}",
+            "properties": {
+                "content_type": "text/plain",
+                "delivery_mode": 2,
+                "application_headers": {
+                    "x-delay": 5
+                }
+            },
+            "exchange": "main_exchange",
+            "routing_key": "asynchronous_commands",
+            "mandatory": false,
+            "immediate": false
+        }
+    ]
+]

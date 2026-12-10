@@ -4,6 +4,9 @@ parameters:
     legacy.user_roles_path: '%kernel.project_dir%/tests/Fixtures/user_roles.yml'
     legacy.integration_types_path: '%kernel.project_dir%/tests/Fixtures/integration_types.yml'
     legacy.check_access_on_platform: true
+    # The settings the Silex output in tests/Fixtures was recorded with.
+    legacy.rabbitmq.exchange: main_exchange
+    legacy.rabbitmq.disable_delay: false
     # The settings the Silex output in tests/Fixtures/widget_render was created with.
     legacy.widget_rendering:
         locale: nl
@@ -58,6 +61,11 @@ services:
                 class: Symfony\Component\HttpClient\MockHttpClient
                 arguments: ['@App\Tests\Fixtures\FakeWebsites']
             $timeout: 5
+
+    App\Tests\Fixtures\RecordingAmqpChannel:
+        public: true
+
+    App\ArticleLinker\AmqpChannelProviderInterface: '@App\Tests\Fixtures\RecordingAmqpChannel'
 
     # Expected errors in the tests would otherwise be logged to stderr.
     logger:

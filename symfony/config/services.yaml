@@ -68,6 +68,17 @@ services:
             $httpClient: '@http_client'
             $timeout: '%legacy.css_stats.timeout%'
 
+    App\ArticleLinker\AmqpChannelProviderInterface: '@App\ArticleLinker\AmqpChannelProvider'
+
+    App\ArticleLinker\AmqpChannelProvider:
+        arguments:
+            $config: '%legacy.rabbitmq.connection%'
+
+    App\ArticleLinker\ArticleLinkPublisher:
+        arguments:
+            $exchange: '%legacy.rabbitmq.exchange%'
+            $disableDelay: '%legacy.rabbitmq.disable_delay%'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

@@ -144,13 +144,15 @@
       "xs": "nl-text-xs",
       "sm": "nl-text-sm",
       "md": "nl-text-md",
-      "lg": "nl-text-lg"
+      "lg": "nl-text-lg",
+      "xl": "nl-text-xl"
      },
      "html": {
       "xs": "nl-html-xs",
       "sm": "nl-html-sm",
       "md": "nl-html-md",
-      "lg": "nl-html-lg"
+      "lg": "nl-html-lg",
+      "xl": "<p>nl-html-xl</p>"
      }
     },
     "fr": {
@@ -158,13 +160,15 @@
       "xs": "fr-text-xs",
       "sm": "fr-text-sm",
       "md": "fr-text-md",
-      "lg": "fr-text-lg"
+      "lg": "fr-text-lg",
+      "xl": "fr-text-xl"
      },
      "html": {
       "xs": "fr-html-xs",
       "sm": "fr-html-sm",
       "md": "fr-html-md",
-      "lg": "fr-html-lg"
+      "lg": "fr-html-lg",
+      "xl": "<p>fr-html-xl</p>"
      }
     },
     "de": {
@@ -172,13 +176,15 @@
       "xs": "de-text-xs",
       "sm": "de-text-sm",
       "md": "de-text-md",
-      "lg": "de-text-lg"
+      "lg": "de-text-lg",
+      "xl": "de-text-xl"
      },
      "html": {
       "xs": "de-html-xs",
       "sm": "de-html-sm",
       "md": "de-html-md",
-      "lg": "de-html-lg"
+      "lg": "de-html-lg",
+      "xl": "<p>de-html-xl</p>"
      }
     },
     "en": {
@@ -186,13 +192,15 @@
       "xs": "en-text-xs",
       "sm": "en-text-sm",
       "md": "en-text-md",
-      "lg": "en-text-lg"
+      "lg": "en-text-lg",
+      "xl": "en-text-xl"
      },
      "html": {
       "xs": "en-html-xs",
       "sm": "en-html-sm",
       "md": "en-html-md",
-      "lg": "en-html-lg"
+      "lg": "en-html-lg",
+      "xl": "<p>en-html-xl</p>"
      }
     }
    },
@@ -472,13 +480,15 @@
       "xs": "nl-text-xs",
       "sm": "nl-text-sm",
       "md": "nl-text-md",
-      "lg": "nl-text-lg"
+      "lg": "nl-text-lg",
+      "xl": "nl-text-xl"
      },
      "html": {
       "xs": "nl-html-xs",
       "sm": "nl-html-sm",
       "md": "nl-html-md",
-      "lg": "nl-html-lg"
+      "lg": "nl-html-lg",
+      "xl": "<p>nl-html-xl</p>"
      }
     },
     "fr": {
@@ -486,13 +496,15 @@
       "xs": "fr-text-xs",
       "sm": "fr-text-sm",
       "md": "fr-text-md",
-      "lg": "fr-text-lg"
+      "lg": "fr-text-lg",
+      "xl": "fr-text-xl"
      },
      "html": {
       "xs": "fr-html-xs",
       "sm": "fr-html-sm",
       "md": "fr-html-md",
-      "lg": "fr-html-lg"
+      "lg": "fr-html-lg",
+      "xl": "<p>fr-html-xl</p>"
      }
     },
     "de": {
@@ -500,13 +512,15 @@
       "xs": "de-text-xs",
       "sm": "de-text-sm",
       "md": "de-text-md",
-      "lg": "de-text-lg"
+      "lg": "de-text-lg",
+      "xl": "de-text-xl"
      },
      "html": {
       "xs": "de-html-xs",
       "sm": "de-html-sm",
       "md": "de-html-md",
-      "lg": "de-html-lg"
+      "lg": "de-html-lg",
+      "xl": "<p>de-html-xl</p>"
      }
     },
     "en": {
@@ -514,13 +528,15 @@
       "xs": "en-text-xs",
       "sm": "en-text-sm",
       "md": "en-text-md",
-      "lg": "en-text-lg"
+      "lg": "en-text-lg",
+      "xl": "en-text-xl"
      },
      "html": {
       "xs": "en-html-xs",
       "sm": "en-html-sm",
       "md": "en-html-md",
-      "lg": "en-html-lg"
+      "lg": "en-html-lg",
+      "xl": "<p>en-html-xl</p>"
      }
     }
    },

@@ -15,6 +15,7 @@
         "guzzlehttp/guzzle": "^7.4.5",
         "kevinrob/guzzle-cache-middleware": "^4.1",
         "mongodb/mongodb": "^1.8",
+        "php-amqplib/php-amqplib": "^2.12",
         "pimple/pimple": "^3.5",
         "sentry/sentry-symfony": "^5.17",
         "simple-bus/message-bus": "^6.2",
