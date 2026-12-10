@@ -37,7 +37,7 @@ final class UnusedRouteReporter
                         'referer' => $request->headers->get('Referer'),
                     ]
                 );
-                $scope->setFingerprint(['unused-route', $controller]);
+                $scope->setFingerprint(['unused-route', $route]);
 
                 captureMessage(
                     sprintf('Possibly unused endpoint called: %s %s (%s)', $method, $path, $controller),
