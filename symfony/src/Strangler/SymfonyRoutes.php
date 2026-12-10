@@ -15,6 +15,10 @@ final class SymfonyRoutes
      * HTTP method => path regexes handled by Symfony. HEAD requests use the GET list.
      */
     private const ROUTES = [
+        'POST' => [
+            // POST /project/{uuid}. The variant with a trailing slash stays on Silex.
+            '#^/project/[^/]+$#',
+        ],
         'GET' => [
             '#^/symfony/health$#',
             '#^/uitid/user$#',

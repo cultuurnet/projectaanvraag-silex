@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\IntegrationType\IntegrationType;
+use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 use JsonSerializable;
@@ -10,9 +11,10 @@ use JsonSerializable;
 /**
  * Port of the Silex CultuurNet\ProjectAanvraag\Entity\Project.
  *
- * Silex owns the "project" table and its schema. Read-only until the project writes are ported.
+ * Silex owns the "project" table and its schema.
  *
- * @ORM\Entity(readOnly=true)
+ * @ORM\Entity
+ * @ORM\HasLifecycleCallbacks
  * @ORM\Table(name="project")
  */
 class Project implements JsonSerializable
@@ -136,10 +138,66 @@ class Project implements JsonSerializable
      */
     private $sapiVersion = null;
 
-    public function __construct(DateTimeInterface $created, DateTimeInterface $updated)
+    private function __construct()
     {
-        $this->created = $created;
-        $this->updated = $updated;
+        $this->created = new DateTime();
+        $this->updated = new DateTime();
+    }
+
+    /**
+     * A project for an integration on publiq-platform, see ProjectImporter.
+     */
+    public static function forPlatformIntegration(string $platformUuid, string $userId, int $groupId): self
+    {
+        $project = new self();
+        $project->platformUuid = $platformUuid;
+        $project->userId = $userId;
+        $project->groupId = $groupId;
+
+        return $project;
+    }
+
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function setDescription(string $description): void
+    {
+        $this->description = $description;
+    }
+
+    public function setStatus(string $status): void
+    {
+        $this->status = $status;
+    }
+
+    public function setTestClientId(string $testClientId): void
+    {
+        $this->testClientId = $testClientId;
+    }
+
+    public function setLiveClientId(string $liveClientId): void
+    {
+        $this->liveClientId = $liveClientId;
+    }
+
+    public function setTestApiKeySapi3(string $testApiKeySapi3): void
+    {
+        $this->testApiKeySapi3 = $testApiKeySapi3;
+    }
+
+    public function setLiveApiKeySapi3(string $liveApiKeySapi3): void
+    {
+        $this->liveApiKeySapi3 = $liveApiKeySapi3;
+    }
+
+    /**
+     * @ORM\PreUpdate
+     */
+    public function touch(): void
+    {
+        $this->updated = new DateTime();
     }
 
     public function getId(): ?int

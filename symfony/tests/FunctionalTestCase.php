@@ -2,7 +2,11 @@
 
 namespace App\Tests;
 
+use App\Entity\Project;
 use App\Tests\Fixtures\FakePlatform;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\BrowserKit\Cookie;
@@ -42,6 +46,46 @@ abstract class FunctionalTestCase extends WebTestCase
         $this->client->getCookieJar()->set(new Cookie($session->getName(), $session->getId()));
 
         return $session;
+    }
+
+    /**
+     * Creates the project table in the SQLite test database, empty.
+     */
+    protected function createProjectTable(): void
+    {
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
+        $schemaTool = new SchemaTool($entityManager);
+        $metadata = [$entityManager->getClassMetadata(Project::class)];
+        $schemaTool->dropSchema($metadata);
+        $schemaTool->createSchema($metadata);
+    }
+
+    /**
+     * @param array<string, mixed> $columns
+     */
+    protected function insertProject(array $columns): void
+    {
+        $this->getConnection()->insert('project', $columns + [
+            'created' => '2023-11-14 22:13:20',
+            'updated' => '2023-11-14 22:13:20',
+        ]);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    protected function fetchProjects(): array
+    {
+        return $this->getConnection()->fetchAllAssociative('SELECT * FROM project ORDER BY id');
+    }
+
+    protected function getConnection(): Connection
+    {
+        /** @var Connection $connection */
+        $connection = static::getContainer()->get('doctrine.dbal.default_connection');
+
+        return $connection;
     }
 
     protected function reloadSession(string $id): SessionInterface

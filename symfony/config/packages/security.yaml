@@ -9,6 +9,11 @@ security:
         public:
             pattern: ^/symfony/health$
             security: false
+        project_import:
+            # publiq-platform calls this server-to-server without a login, like on Silex.
+            pattern: ^/project/[^/]+$
+            methods: [POST]
+            security: false
         main:
             # Silex keeps the login in the shared PHP session. Symfony reads it on every request and never
             # writes its own security token to that session.
