@@ -23,6 +23,7 @@ use CultuurNet\ProjectAanvraag\ArticleLinkerAPI\ArticleLinkerAPIServiceProvider;
 use CultuurNet\ProjectAanvraag\User\UserRoleServiceProvider;
 use CultuurNet\ProjectAanvraag\User\UserServiceProvider;
 use CultuurNet\ProjectAanvraag\Widget\ODM\Types\PageRows;
+use CultuurNet\ProjectAanvraag\Widget\Translation\TranslationResources;
 use CultuurNet\ProjectAanvraag\Widget\Translation\TranslationTwigExtension;
 use CultuurNet\ProjectAanvraag\Widget\WidgetServiceProvider;
 use CultuurNet\ProjectAanvraag\ShareProxy\ShareProxyServiceProvider;
@@ -39,7 +40,6 @@ use Silex\Provider\MonologServiceProvider;
 use Silex\Provider\TwigServiceProvider;
 use Silex\Provider\TranslationServiceProvider;
 use Symfony\Component\Translation\Loader\JsonFileLoader;
-use Symfony\Component\Translation\Loader\YamlFileLoader;
 use Symfony\Component\Translation\TranslatorInterface;
 
 define('WWW_ROOT', realpath(__DIR__ . '/../web'));
@@ -124,33 +124,7 @@ class ApplicationBase extends SilexApplication
             function ($translator, $app) {
                 /** @var TranslatorInterface $translator */
                 $translator->addLoader('json', new JsonFileLoader());
-                $translator->addLoader('yaml', new YamlFileLoader());
-                $translator->addResource('yaml', __DIR__ . '/../locales/en.yml', 'en');
-                $translator->addResource('yaml', __DIR__ . '/../locales/fr.yml', 'fr');
-                $translator->addResource('yaml', __DIR__ . '/../locales/nl.yml', 'nl');
-                $translator->addResource('yaml', __DIR__ . '/../locales/de.yml', 'de');
-                $translator->addResource('yaml', __DIR__ . '/../locales/eventtype/fr.yml', 'fr', 'eventtype');
-                $translator->addResource('yaml', __DIR__ . '/../locales/eventtype/en.yml', 'en', 'eventtype');
-                $translator->addResource('yaml', __DIR__ . '/../locales/eventtype/nl.yml', 'nl', 'eventtype');
-                $translator->addResource('yaml', __DIR__ . '/../locales/eventtype/de.yml', 'de', 'eventtype');
-                $translator->addResource('yaml', __DIR__ . '/../locales/facets/fr.yml', 'fr', 'facets');
-                $translator->addResource('yaml', __DIR__ . '/../locales/facets/en.yml', 'en', 'facets');
-                $translator->addResource('yaml', __DIR__ . '/../locales/facets/nl.yml', 'nl', 'facets');
-                $translator->addResource('yaml', __DIR__ . '/../locales/facets/de.yml', 'de', 'facets');
-                $translator->addResource('yaml', __DIR__ . '/../locales/region/fr.yml', 'fr', 'region');
-                $translator->addResource('yaml', __DIR__ . '/../locales/region/en.yml', 'en', 'region');
-                $translator->addResource('yaml', __DIR__ . '/../locales/region/de.yml', 'de', 'region');
-                $translator->addResource('yaml', __DIR__ . '/../locales/theme/fr.yml', 'fr', 'theme');
-                $translator->addResource('yaml', __DIR__ . '/../locales/theme/en.yml', 'en', 'theme');
-                $translator->addResource('yaml', __DIR__ . '/../locales/theme/nl.yml', 'nl', 'theme');
-                $translator->addResource('yaml', __DIR__ . '/../locales/theme/de.yml', 'de', 'theme');
-                $translator->addResource('yaml', __DIR__ . '/../locales/when/fr.yml', 'fr', 'when');
-                $translator->addResource('yaml', __DIR__ . '/../locales/when/nl.yml', 'nl', 'when');
-                $translator->addResource('yaml', __DIR__ . '/../locales/when/en.yml', 'en', 'when');
-                $translator->addResource('yaml', __DIR__ . '/../locales/when/de.yml', 'de', 'when');
-                $translator->addResource('yaml', __DIR__ . '/../locales/language-icons/fr.yml', 'fr', 'language-icons');
-                $translator->addResource('yaml', __DIR__ . '/../locales/language-icons/nl.yml', 'nl', 'language-icons');
-                $translator->addResource('yaml', __DIR__ . '/../locales/language-icons/en.yml', 'en', 'language-icons');
+                TranslationResources::register($translator, __DIR__ . '/../locales');
                 return $translator;
             }
         );

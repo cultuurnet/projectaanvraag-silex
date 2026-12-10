@@ -39,3 +39,8 @@ widget_page:
     path: /widgets/api/project/{project}/widget-page/{widgetPage}
     methods: [GET]
     controller: App\Controller\WidgetApiController::getWidgetPage
+
+widget_render_draft:
+    path: /widgets/api/render/{widgetPage}/{widgetId}/draft
+    methods: [GET]
+    controller: App\Controller\RenderWidgetController::renderDraft

@@ -4,6 +4,24 @@ parameters:
     legacy.user_roles_path: '%kernel.project_dir%/tests/Fixtures/user_roles.yml'
     legacy.integration_types_path: '%kernel.project_dir%/tests/Fixtures/integration_types.yml'
     legacy.check_access_on_platform: true
+    # The settings the Silex output in tests/Fixtures/widget_render was created with.
+    legacy.widget_rendering:
+        locale: nl
+        social_host: 'https://social.example'
+        disable_social_sharing: false
+        google_tag_manager: GTM-TEST
+        holidays_api: { url: 'https://holidays.example' }
+        search_api:
+            use_client_ids: false
+            region-list: '%kernel.project_dir%/../test/Widget/regions_sample.json'
+            live: { base_url: 'https://search.example/', api_key: default-live-key, client_id: default-live-client }
+            test: { base_url: 'https://search-test.example/', api_key: default-test-key, client_id: default-test-client }
+            # On, so the tests also run the Guzzle cache middleware. The fake API sends no cache headers.
+            cache: { enabled: true, backend: filesystem, ttl: 3600 }
+        curatoren_api: { live: { base_url: 'https://curatoren.example/' }, test: { base_url: 'https://curatoren-test.example/' }, cache: { enabled: false } }
+        uitpas_api: { live: { base_url: 'https://uitpas.example/' }, test: { base_url: 'https://uitpas-test.example/' }, cache: { enabled: false } }
+        cache_redis: []
+        annotations_cache: { enabled: false }
 
 services:
     App\Tests\Fixtures\FakePlatform:
@@ -18,6 +36,18 @@ services:
         public: true
 
     App\Widget\WidgetPageRepositoryInterface: '@App\Tests\Fixtures\FakeWidgetPageRepository'
+
+    App\Tests\Fixtures\FakeWidgetApis:
+        public: true
+
+    App\LegacyWidget\LegacyWidgetContainerFactory:
+        autowire: true
+        arguments:
+            $config: '%legacy.widget_rendering%'
+            $legacyRoot: '%kernel.project_dir%/..'
+            $cacheDirectory: '%kernel.cache_dir%/legacy'
+            $requestContext: '@router.request_context'
+            $httpHandler: '@App\Tests\Fixtures\FakeWidgetApis'
 
     # Expected errors in the tests would otherwise be logged to stderr.
     logger:

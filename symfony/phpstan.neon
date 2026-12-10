@@ -8,3 +8,8 @@ parameters:
         - tests
         - public/index.php
         - bin/console
+    ignoreErrors:
+        -
+            # The Silex classes only have docblock types. Doctrine ODM also passed null to these setters.
+            message: '#^Parameter \#1 \$\w+ of method CultuurNet\\ProjectAanvraag\\Widget\\Entities\\WidgetPageEntity::set\w+\(\) expects \w+, \w+\|null given\.$#'
+            path: src/LegacyWidget/LegacyWidgetPageFactory.php

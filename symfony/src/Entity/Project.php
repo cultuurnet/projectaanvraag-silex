@@ -220,6 +220,31 @@ class Project implements JsonSerializable
         return $this->platformUuid;
     }
 
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getLiveApiKeySapi3(): ?string
+    {
+        return $this->liveApiKeySapi3;
+    }
+
+    public function getTestApiKeySapi3(): ?string
+    {
+        return $this->testApiKeySapi3;
+    }
+
+    public function getLiveClientId(): ?string
+    {
+        return $this->liveClientId;
+    }
+
+    public function getTestClientId(): ?string
+    {
+        return $this->testClientId;
+    }
+
     public function setGroup(IntegrationType $group): void
     {
         $this->group = $group;

@@ -12,8 +12,12 @@ class TranslateTerm
      */
     private $translator;
 
+    /**
+     * @param TranslatorInterface|\Symfony\Contracts\Translation\TranslatorInterface $translator
+     *   Untyped, because Silex (Symfony 3.4) and Symfony 5.4 use different translator interfaces.
+     */
     public function __construct(
-        TranslatorInterface $translator
+        $translator
     ) {
         $this->translator = $translator;
     }

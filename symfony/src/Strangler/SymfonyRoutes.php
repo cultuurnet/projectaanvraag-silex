@@ -28,6 +28,7 @@ final class SymfonyRoutes
             '#^/widgets/api/widget-types$#',
             // The write routes on these paths (PUT, DELETE) stay on Silex.
             '#^/widgets/api/project/[^/]+/widget-page(/[^/]+)?$#',
+            '#^/widgets/api/render/[^/]+/[^/]+/draft$#',
         ],
     ];
 

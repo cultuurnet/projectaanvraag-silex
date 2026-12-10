@@ -29,7 +29,11 @@ class RegionService
      */
     private $translator;
 
-    public function __construct($jsonLocation, TranslatorInterface $translator)
+    /**
+     * @param TranslatorInterface|\Symfony\Contracts\Translation\TranslatorInterface $translator
+     *   Untyped, because Silex (Symfony 3.4) and Symfony 5.4 use different translator interfaces.
+     */
+    public function __construct($jsonLocation, $translator)
     {
         $this->jsonLocation = $jsonLocation;
         $this->translator = $translator;

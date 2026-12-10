@@ -50,6 +50,14 @@ services:
         arguments:
             $path: '%kernel.project_dir%/config/widget_types.json'
 
+    App\LegacyWidget\LegacyWidgetContainerFactory:
+        arguments:
+            $config: '%legacy.widget_rendering%'
+            $legacyRoot: '%kernel.project_dir%/..'
+            # Shared with Silex, so projectaanvraag:cache-clear empties it.
+            $cacheDirectory: '%kernel.project_dir%/../cache'
+            $requestContext: '@router.request_context'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'
