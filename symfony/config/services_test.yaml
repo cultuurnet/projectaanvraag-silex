@@ -69,6 +69,16 @@ services:
 
     App\ArticleLinker\AmqpChannelProviderInterface: '@App\Tests\Fixtures\RecordingAmqpChannel'
 
+    App\Controller\UploadController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $uploadDirectory: '%kernel.cache_dir%/uploads'
+
+    App\Tests\Fixtures\RecordingSentryHub:
+        public: true
+
+    Sentry\State\HubInterface: '@App\Tests\Fixtures\RecordingSentryHub'
+
     # Expected errors in the tests would otherwise be logged to stderr.
     logger:
         class: Psr\Log\NullLogger

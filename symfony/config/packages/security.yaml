@@ -24,6 +24,11 @@ security:
             pattern: ^/(widgets/autocomplete/regions/|event/)
             methods: [GET]
             security: false
+        upload:
+            # The CKEditor upload of widget-beheer, without a login like on Silex.
+            pattern: ^/upload$
+            methods: [POST]
+            security: false
         widget_render:
             # Customer websites and the widget builder preview load widgets without a login, like on Silex.
             pattern: ^/widgets/api/render/

@@ -19,6 +19,7 @@ final class SymfonyRoutes
             // POST /project/{uuid}. The variant with a trailing slash stays on Silex.
             '#^/project/[^/]+$#',
             '#^/widgets/api/project/[^/]+/widget-page/[^/]+/(publish|revert|upgrade)$#',
+            '#^/upload$#',
         ],
         'PUT' => [
             '#^/widgets/api/project/[^/]+/widget-page$#',
