@@ -24,3 +24,18 @@ project_import:
     path: /project/{uuid}
     methods: [POST]
     controller: App\Controller\ImportProjectController::importProject
+
+widget_types:
+    path: /widgets/api/widget-types
+    methods: [GET]
+    controller: App\Controller\WidgetApiController::getWidgetTypes
+
+widget_pages:
+    path: /widgets/api/project/{project}/widget-page
+    methods: [GET]
+    controller: App\Controller\WidgetApiController::getWidgetPages
+
+widget_page:
+    path: /widgets/api/project/{project}/widget-page/{widgetPage}
+    methods: [GET]
+    controller: App\Controller\WidgetApiController::getWidgetPage

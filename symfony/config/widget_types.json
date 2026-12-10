@@ -1,0 +1,569 @@
+{
+    "layouts": [
+        "2col-sidebar-left",
+        "2col-sidebar-right",
+        "3col-double-sidebar",
+        "3col-tripple",
+        "one-col"
+    ],
+    "widget_types": {
+        "facets": {
+            "filters": {
+                "what": true,
+                "where": true,
+                "when": false,
+                "facilities": false
+            },
+            "group_filters": {
+                "enabled": false,
+                "filters": [
+                    {
+                        "label": "Extra opties",
+                        "type": "link",
+                        "placeholder": "",
+                        "options": [
+                            {
+                                "label": "Voor UiTPAS en Paspartoe",
+                                "query": "labels:uitpas* OR labels:paspartoe"
+                            },
+                            {
+                                "label": "Voor kinderen",
+                                "query": "labels:ook voor kinderen"
+                            },
+                            {
+                                "label": "Gratis activiteiten",
+                                "query": "price:0.0"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "html": {
+            "content": {
+                "body": ""
+            }
+        },
+        "search-form": {
+            "general": {
+                "destination": "",
+                "new_window": false,
+                "button_label": "Zoeken"
+            },
+            "header": {
+                "body": "<h2><img border='0' height='35px' class='logo-uiv' src='{{ base_url }}/assets/images/uit-logo.svg' alt='Uit in' /> in ...</h2>"
+            },
+            "fields": {
+                "type": {
+                    "keyword_search": {
+                        "enabled": true,
+                        "label": "Wat",
+                        "placeholder": "Bv. concert, Bart Peeters,..."
+                    },
+                    "group_filters": {
+                        "enabled": false
+                    }
+                },
+                "location": {
+                    "keyword_search": {
+                        "enabled": true,
+                        "label": "Waar",
+                        "placeholder": "Bv. Gent, Provincie Limburg"
+                    },
+                    "group_filters": {
+                        "enabled": false
+                    }
+                },
+                "time": {
+                    "date_search": {
+                        "enabled": true,
+                        "label": "Wanneer",
+                        "placeholder": "Kies een periode",
+                        "type": "select",
+                        "school_holidays": false,
+                        "options": {
+                            "today": true,
+                            "tomorrow": true,
+                            "weekend": true,
+                            "days_7": true,
+                            "days_14": true,
+                            "days_30": true,
+                            "custom_date": true
+                        },
+                        "default_option": "placeholder"
+                    },
+                    "group_filters": {
+                        "enabled": false
+                    }
+                },
+                "age": {
+                    "age_filter": {
+                        "enabled": false
+                    },
+                    "group_filters": {
+                        "enabled": false
+                    }
+                },
+                "extra": {
+                    "group_filters": {
+                        "enabled": false
+                    }
+                },
+                "facility_filters": {
+                    "enabled": false,
+                    "filters": [
+                        {
+                            "label": "Algemene voorzieningen",
+                            "placeholder": "Andere voorzieningen",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Alternatieve ingang",
+                                    "query": "terms.id:3.28.0.0.0"
+                                },
+                                {
+                                    "label": "Assistentie",
+                                    "query": "terms.id:3.23.2.0.0"
+                                },
+                                {
+                                    "label": "Begeleiderspas",
+                                    "query": "terms.id:3.39.0.0.0"
+                                },
+                                {
+                                    "label": "Gegarandeerd zicht",
+                                    "query": "terms.id:3.29.0.0.0"
+                                },
+                                {
+                                    "label": "Inter-assistentie",
+                                    "query": "terms.id:3.38.0.0.0"
+                                },
+                                {
+                                    "label": "Inter-toegankelijkheidsgarantie",
+                                    "query": "terms.id:3.40.0.0.0"
+                                },
+                                {
+                                    "label": "Voorbehouden camping",
+                                    "query": "terms.id:3.32.0.0.0"
+                                },
+                                {
+                                    "label": "Contactpunt voor personen met handicap",
+                                    "query": "terms.id:3.25.0.0.0"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Motorische handicap",
+                            "placeholder": "Motorische handicap",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Stroomvoorziening rolstoelen",
+                                    "query": "terms.id:3.37.0.0.0"
+                                },
+                                {
+                                    "label": "Rolstoelpodium",
+                                    "query": "terms.id:3.30.0.0.0"
+                                },
+                                {
+                                    "label": "Parkeerplaats",
+                                    "query": "terms.id:3.26.0.0.0"
+                                },
+                                {
+                                    "label": "Rolstoeltoegankelijk",
+                                    "query": "terms.id:3.27.0.0.0"
+                                },
+                                {
+                                    "label": "Toegankelijk sanitair",
+                                    "query": "terms.id:3.31.0.0.0"
+                                },
+                                {
+                                    "label": "Rolstoel ter beschikking",
+                                    "query": "terms.id:3.23.3.0.0"
+                                },
+                                {
+                                    "label": "Verzorgingsruimte",
+                                    "query": "terms.id:3.36.0.0.0"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Blinden en slechtzienden",
+                            "placeholder": "Blinden en slechtzienden",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Audiodescriptie",
+                                    "query": "terms.id:3.13.2.0.0"
+                                },
+                                {
+                                    "label": "Voorzieningen voor assistentiehonden",
+                                    "query": "terms.id:3.13.1.0.0"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Doven en slechthorenden",
+                            "placeholder": "Doven en slechthorenden",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Boven- of ondertiteling",
+                                    "query": "terms.id:3.17.3.0.0"
+                                },
+                                {
+                                    "label": "Ringleiding",
+                                    "query": "terms.id:3.17.1.0.0"
+                                },
+                                {
+                                    "label": "Tolken Vlaamse Gebarentaal",
+                                    "query": "terms.id:3.33.0.0.0"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Verstandelijke beperking",
+                            "placeholder": "Verstandelijke beperking",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Vereenvoudigde informatie",
+                                    "query": "terms.id:3.34.0.0.0"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Neurodiverse personen",
+                            "placeholder": "Neurodiverse personen",
+                            "type": "select_multiple",
+                            "default_option": "",
+                            "options": [
+                                {
+                                    "label": "Prikkelarm aanbod",
+                                    "query": "terms.id:H28fcfRKFQAQs00K9NF9hh"
+                                },
+                                {
+                                    "label": "Afspraken en voorspelbaarheid",
+                                    "query": "terms.id:4Vz9eZf0cnQmtfqcGGnNMF"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "footer": {
+                "body": ""
+            }
+        },
+        "search-results": {
+            "general": {
+                "current_search": true,
+                "exclude": {
+                    "long_term": "true",
+                    "permanent": "true"
+                },
+                "labels_as_icons": {
+                    "enabled": false
+                },
+                "view": "list",
+                "items": 10
+            },
+            "header": {
+                "body": ""
+            },
+            "footer": {
+                "body": "<p>Zelf een activiteit toevoegen? Dat kan via <a href='http://www.uitdatabank.be'>www.UiTdatabank.be</a></p>"
+            },
+            "items": {
+                "type": {
+                    "enabled": true
+                },
+                "theme": {
+                    "enabled": true
+                },
+                "children_only": {
+                    "enabled": false
+                },
+                "overnight": {
+                    "enabled": false
+                },
+                "icon_vlieg": {
+                    "enabled": true
+                },
+                "icon_uitpas": {
+                    "enabled": true
+                },
+                "icon_museumpass": {
+                    "enabled": true
+                },
+                "icon_uitx": {
+                    "enabled": false
+                },
+                "description": {
+                    "enabled": true,
+                    "characters": 200
+                },
+                "when": {
+                    "enabled": true,
+                    "label": "Wanneer"
+                },
+                "where": {
+                    "enabled": true,
+                    "label": "Waar"
+                },
+                "organizer": {
+                    "enabled": false,
+                    "label": "Organisatie"
+                },
+                "age": {
+                    "enabled": false,
+                    "label": "Leeftijd"
+                },
+                "audience": {
+                    "enabled": false,
+                    "label": "Toegang"
+                },
+                "language_icons": {
+                    "enabled": false
+                },
+                "image": {
+                    "enabled": true,
+                    "width": 480,
+                    "height": 360,
+                    "default_image": {
+                        "enabled": true,
+                        "type": "uit"
+                    },
+                    "position": "left"
+                },
+                "labels": {
+                    "enabled": false,
+                    "limit_labels": {
+                        "enabled": false,
+                        "labels": ""
+                    }
+                },
+                "facilities": {
+                    "enabled": false,
+                    "label": "Toegankelijkheid"
+                },
+                "read_more": {
+                    "enabled": true,
+                    "label": "Lees verder"
+                },
+                "price_information": {
+                    "enabled": false
+                },
+                "reservation_information": {
+                    "enabled": false
+                },
+                "editorial_label": {
+                    "enabled": true,
+                    "limit_publishers": false,
+                    "publishers": []
+                }
+            },
+            "search_params": {
+                "country": "BE"
+            },
+            "detail_page": {
+                "type": {
+                    "enabled": true
+                },
+                "theme": {
+                    "enabled": true
+                },
+                "children_only": {
+                    "enabled": false
+                },
+                "overnight": {
+                    "enabled": false
+                },
+                "map": false,
+                "price_information": true,
+                "contact_information": true,
+                "reservation_information": true,
+                "language_switcher": false,
+                "uitpas_benefits": false,
+                "share_buttons": true,
+                "back_button": {
+                    "enabled": true,
+                    "label": "Agenda"
+                },
+                "icon_vlieg": {
+                    "enabled": true
+                },
+                "icon_uitpas": {
+                    "enabled": true
+                },
+                "icon_museumpass": {
+                    "enabled": true
+                },
+                "icon_uitx": {
+                    "enabled": false
+                },
+                "description": {
+                    "enabled": true,
+                    "characters": 200
+                },
+                "when": {
+                    "enabled": true,
+                    "label": "Wanneer"
+                },
+                "where": {
+                    "enabled": true,
+                    "label": "Waar"
+                },
+                "organizer": {
+                    "enabled": false,
+                    "label": "Organisatie"
+                },
+                "age": {
+                    "enabled": true,
+                    "label": "Leeftijd"
+                },
+                "audience": {
+                    "enabled": false,
+                    "label": "Toegang"
+                },
+                "language_icons": {
+                    "enabled": false
+                },
+                "image": {
+                    "enabled": true,
+                    "width": 480,
+                    "height": 360,
+                    "default_image": {
+                        "enabled": true,
+                        "type": "uit"
+                    },
+                    "position": "left"
+                },
+                "videos": {
+                    "enabled": true
+                },
+                "departure_places": {
+                    "enabled": true
+                },
+                "faq": {
+                    "enabled": true
+                },
+                "labels": {
+                    "enabled": false,
+                    "limit_labels": {
+                        "enabled": false,
+                        "labels": ""
+                    }
+                },
+                "facilities": {
+                    "enabled": false,
+                    "label": "Toegankelijkheid"
+                },
+                "articles": {
+                    "enabled": true,
+                    "limit_publishers": false,
+                    "label": "Lees ook",
+                    "publishers": []
+                }
+            }
+        },
+        "tips": {
+            "general": {
+                "items": 3,
+                "detail_link": {
+                    "enabled": false,
+                    "cdbid": "query_string"
+                },
+                "labels_as_icons": {
+                    "enabled": false
+                }
+            },
+            "items": {
+                "type": {
+                    "enabled": true
+                },
+                "theme": {
+                    "enabled": true
+                },
+                "children_only": {
+                    "enabled": false
+                },
+                "overnight": {
+                    "enabled": false
+                },
+                "icon_vlieg": {
+                    "enabled": true
+                },
+                "icon_uitpas": {
+                    "enabled": true
+                },
+                "icon_museumpass": {
+                    "enabled": true
+                },
+                "icon_uitx": {
+                    "enabled": false
+                },
+                "description": {
+                    "enabled": true,
+                    "characters": 200
+                },
+                "when": {
+                    "enabled": true,
+                    "label": "Wanneer"
+                },
+                "where": {
+                    "enabled": true,
+                    "label": "Waar"
+                },
+                "age": {
+                    "enabled": false,
+                    "label": "Leeftijd"
+                },
+                "audience": {
+                    "enabled": false,
+                    "label": "Toegang"
+                },
+                "language_icons": {
+                    "enabled": false
+                },
+                "organizer": {
+                    "enabled": false,
+                    "label": "Organisatie"
+                },
+                "image": {
+                    "enabled": true,
+                    "width": 480,
+                    "height": 360,
+                    "default_image": {
+                        "enabled": true,
+                        "type": "uit"
+                    },
+                    "position": "left"
+                },
+                "labels": {
+                    "enabled": false,
+                    "limit_labels": {
+                        "enabled": false
+                    }
+                },
+                "read_more": {
+                    "enabled": true,
+                    "label": "Lees verder"
+                },
+                "price_information": {
+                    "enabled": false
+                },
+                "reservation_information": {
+                    "enabled": false
+                }
+            },
+            "search_params": {
+                "country": "BE"
+            }
+        }
+    }
+}

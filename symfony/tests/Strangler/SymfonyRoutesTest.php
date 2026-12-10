@@ -10,13 +10,13 @@ final class SymfonyRoutesTest extends TestCase
     /**
      * @dataProvider symfonyRequests
      */
-    public function testItSendsPortedRoutesToSymfony(string $method, string $uri): void
+    public function testItSendsPortedRoutesToSymfony(string $method, string $uri, ?string $preflightMethod = null): void
     {
-        $this->assertTrue(SymfonyRoutes::matches($method, $uri));
+        $this->assertTrue(SymfonyRoutes::matches($method, $uri, $preflightMethod));
     }
 
     /**
-     * @return array<string, array{string, string}>
+     * @return array<string, array{0: string, 1: string, 2?: string}>
      */
     public function symfonyRequests(): array
     {
@@ -32,19 +32,25 @@ final class SymfonyRoutesTest extends TestCase
             'user preflight' => ['OPTIONS', '/uitid/user'],
             'project' => ['GET', '/project/42'],
             'project import' => ['POST', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f'],
+            'project import preflight' => ['OPTIONS', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f', 'POST'],
+            'preflight with a lowercase method' => ['OPTIONS', '/project/42', 'get'],
+            'widget types' => ['GET', '/widgets/api/widget-types'],
+            'widget pages' => ['GET', '/widgets/api/project/42/widget-page'],
+            'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
+            'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
         ];
     }
 
     /**
      * @dataProvider silexRequests
      */
-    public function testItKeepsOtherRoutesOnSilex(string $method, string $uri): void
+    public function testItKeepsOtherRoutesOnSilex(string $method, string $uri, ?string $preflightMethod = null): void
     {
-        $this->assertFalse(SymfonyRoutes::matches($method, $uri));
+        $this->assertFalse(SymfonyRoutes::matches($method, $uri, $preflightMethod));
     }
 
     /**
-     * @return array<string, array{string, string}>
+     * @return array<string, array{0: string, 1: string, 2?: string}>
      */
     public function silexRequests(): array
     {
@@ -61,6 +67,13 @@ final class SymfonyRoutesTest extends TestCase
             'legacy OAuth login' => ['GET', '/culturefeed/oauth/connect'],
             'root' => ['GET', '/'],
             'empty' => ['GET', ''],
+            'preflight for a method Silex handles' => ['OPTIONS', '/project/42', 'DELETE'],
+            'widget page save' => ['PUT', '/widgets/api/project/42/widget-page'],
+            'widget page save preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page', 'PUT'],
+            'widget page delete' => ['DELETE', '/widgets/api/project/42/widget-page/a1b2c3'],
+            'widget page publish' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/publish'],
+            'widget page publish preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1/publish', 'POST'],
+            'widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/draft'],
         ];
     }
 }

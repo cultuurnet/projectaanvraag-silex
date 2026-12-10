@@ -13,10 +13,12 @@ request ──> web/index.php ──> App\Strangler\SymfonyRoutes::matches()?
 ```
 
 - `web/index.php` checks the method and path against the allowlist in [`symfony/src/Strangler/SymfonyRoutes.php`](../symfony/src/Strangler/SymfonyRoutes.php) **before** any autoloader is loaded. Each request runs in only one of the two apps.
-- `OPTIONS` (CORS preflight) goes to Symfony when any method of that path is ported. `HEAD` follows `GET`.
+- A CORS preflight (`OPTIONS`) goes to the app that handles the method in its `Access-Control-Request-Method` header, because some paths have methods in both apps (e.g. `GET` and `PUT` on `…/widget-page`). Without that header it goes to Symfony when any method of the path is ported. `HEAD` follows `GET`.
 - Customer URLs, the Apache config, CORS origins and the session cookie stay the same.
 - Both apps read the same `config.yml`. `App\Kernel` exposes the values Symfony needs as `legacy.*` container parameters, so no extra config or environment variables are needed on the servers.
 - Both apps use the same MySQL, MongoDB, Redis and RabbitMQ. Silex owns the database schema until it is removed.
+- Symfony reads the MongoDB widget pages with the plain `mongodb/mongodb` library, without Doctrine ODM: ODM 2 needs a newer `ext-mongodb` than the servers have (1.9). `WidgetPageSerializer` builds the same JSON as the Silex entity, layout and widget type classes.
+- The widget types and layouts are defined by annotations on Silex classes. Symfony reads a copy in `symfony/config/widget_types.json`; the Silex test `test/Widget/SymfonyWidgetTypesTest.php` fails when the copy is out of date and shows the new content.
 
 ## Porting a feature (one PR per feature)
 
