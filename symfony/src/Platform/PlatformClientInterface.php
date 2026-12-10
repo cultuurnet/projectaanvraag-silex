@@ -12,6 +12,11 @@ interface PlatformClientInterface
     public function getUserForToken(string $idToken): ?array;
 
     /**
+     * Whether publiq-platform accepts the id token: it answers 200, like the check of Silex.
+     */
+    public function isValidToken(string $idToken): bool;
+
+    /**
      * Whether the user of the id token may manage the integration on publiq-platform.
      */
     public function hasAccessOnIntegration(string $idToken, string $integrationId): bool;

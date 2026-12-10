@@ -88,6 +88,14 @@ abstract class FunctionalTestCase extends WebTestCase
         return $connection;
     }
 
+    /**
+     * The session cookie the client got, if any.
+     */
+    protected function getSessionCookie(): ?Cookie
+    {
+        return $this->client->getCookieJar()->get($this->createSession()->getName());
+    }
+
     protected function reloadSession(string $id): SessionInterface
     {
         $session = $this->createSession();

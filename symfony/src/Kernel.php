@@ -115,6 +115,8 @@ class Kernel extends BaseKernel
             'legacy.disable_social_sharing',
             (bool) ($config['features']['disable_social_sharing'] ?? false)
         );
+        // widget-beheer, where opening a project redirects to.
+        $builder->setParameter('legacy.widget_host', (string) ($config['widget_host'] ?? ''));
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

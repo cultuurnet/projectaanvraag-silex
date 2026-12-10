@@ -96,6 +96,11 @@ services:
             # The folder of the Silex UploadController.
             $uploadDirectory: '/var/www/projectaanvraag-api/web/assets/uploads/'
 
+    App\Controller\OpenProjectController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $widgetUrl: '%legacy.widget_host%'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'

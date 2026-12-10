@@ -41,6 +41,11 @@ final class SessionUserLoaderTest extends TestCase
                 return $this->users[$idToken] ?? null;
             }
 
+            public function isValidToken(string $idToken): bool
+            {
+                return isset($this->users[$idToken]);
+            }
+
             public function hasAccessOnIntegration(string $idToken, string $integrationId): bool
             {
                 return false;

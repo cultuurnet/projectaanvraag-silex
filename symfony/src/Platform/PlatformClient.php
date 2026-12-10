@@ -17,6 +17,15 @@ final class PlatformClient implements PlatformClientInterface
         $this->platformClient = $platformClient;
     }
 
+    public function isValidToken(string $idToken): bool
+    {
+        try {
+            return $this->platformClient->request('GET', '/api/token/' . $idToken)->getStatusCode() === 200;
+        } catch (ExceptionInterface $e) {
+            return false;
+        }
+    }
+
     public function getUserForToken(string $idToken): ?array
     {
         try {
