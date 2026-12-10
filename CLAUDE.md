@@ -14,6 +14,10 @@ A Silex 2.0 microframework application that serves as the API backend for the pr
 - **Architecture**: CQRS with SimpleBus (Command Bus + Event Bus)
 - **PHP**: 7.4 (no PHP 8+ features, see `docs/coding-guidelines.md`)
 
+## Symfony Migration
+
+The API is being ported to Symfony 5.4 (PHP 7.4) one feature at a time. The new app lives in `symfony/` with its own composer setup. `web/index.php` sends the routes listed in `symfony/src/Strangler/SymfonyRoutes.php` to Symfony and everything else to Silex. See `docs/symfony-migration.md` for the approach and PR order. Run its checks with `make symfony-ci`.
+
 ## Essential Commands
 
 ### Development (Docker-based)

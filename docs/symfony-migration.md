@@ -1,0 +1,66 @@
+# Migration from Silex to Symfony
+
+We move this API from Silex 2 to **Symfony 5.4 LTS**, one feature per PR. Symfony 5.4 still runs on PHP 7.4 (Symfony 6+ needs PHP 8.1) and gets security fixes until February 2029. Once Silex is gone, we upgrade to PHP 8 and a newer Symfony.
+
+## How both apps run side by side
+
+Symfony 5.4 can't be installed next to Silex in one `composer.json`, because Silex holds the Symfony components at 3.x. The new app therefore lives in [`symfony/`](../symfony) with its own `composer.json` and `vendor/`.
+
+```
+request ──> web/index.php ──> App\Strangler\SymfonyRoutes::matches()?
+                                 ├── yes ──> symfony/public/index.php  (Symfony 5.4)
+                                 └── no  ──> Silex WebApplication      (unchanged)
+```
+
+- `web/index.php` checks the method and path against the allowlist in [`symfony/src/Strangler/SymfonyRoutes.php`](../symfony/src/Strangler/SymfonyRoutes.php) **before** any autoloader is loaded. Each request runs in only one of the two apps.
+- `OPTIONS` (CORS preflight) goes to Symfony when any method of that path is ported. `HEAD` follows `GET`.
+- Customer URLs, the Apache config, CORS origins and the session cookie stay the same.
+- Both apps read the same `config.yml`. `App\Kernel` exposes the values Symfony needs as `legacy.*` container parameters, so no extra config or environment variables are needed on the servers.
+- Both apps use the same MySQL, MongoDB, Redis and RabbitMQ. Silex owns the database schema until it is removed.
+
+## Porting a feature (one PR per feature)
+
+1. Port the routes, services and tests to `symfony/`. The responses must stay identical to the Silex ones (status, headers, body, JSONP), because widget-beheer-angular, publiq-platform and customer websites depend on them.
+2. Add the routes to `symfony/config/routes.yaml` **and** to `SymfonyRoutes::ROUTES`.
+3. Leave the Silex code in place until the Symfony version has run in production. Rolling back means removing the routes from `SymfonyRoutes::ROUTES`.
+4. Delete the Silex code in a follow-up PR.
+
+## Planned order
+
+| # | PR | Routes |
+|---|----|--------|
+| 1 | Symfony skeleton and request routing | `GET /symfony/health` |
+| 2 | Sentry reporting on routes no known caller uses | (Silex only) |
+| 3 | User, session login and CORS | `GET /uitid/user`, `GET /uitid/logout` |
+| 4 | Get project | `GET /project/{id}` |
+| 5 | Project import | `POST /project/{uuid}` |
+| 6 | Widget builder, read side | `GET /widgets/api/widget-types`, `GET /widgets/api/project/{project}/widget-page[/{widgetPage}]` |
+| 7 | Draft rendering | `GET /widgets/api/render/{widgetPage}/{widgetId}/draft` |
+| 8 | Widget builder, write side | `PUT …/widget-page`, `POST …/publish`, `…/revert`, `…/upgrade`, `DELETE …/widget-page/{widgetPage}` |
+| 9 | CSS stats | `GET /widgets/api/css-stats` |
+| 10 | Public rendering and article links (Messenger) | `GET /widgets/api/render/{widgetPage}/{widgetId}[/detail\|/search-results-with-facets\|/tips-embed/{cdbid}]` |
+| 11 | Layout JS | `GET /widgets/layout/{id}.js`, `GET /widgets/layout/v3/{id}.js` |
+| 12 | Region autocomplete and share proxy | `GET /widgets/autocomplete/regions/…`, `GET /event/{offer}` |
+| 13 | Upload, if still needed | `POST /upload` |
+| 14 | Open project (creates the session) | `GET /project/{uuid}/widget/` |
+| 15 | Remove Silex, move `symfony/` to the root, upgrade PHP | |
+
+The open-project route comes last because it writes the session objects that the remaining Silex routes need for login.
+
+## Development
+
+```bash
+make install       # installs the Silex and the Symfony dependencies
+make symfony-ci    # composer validate + phpcs (PSR-12) + phpstan + phpunit for symfony/
+make symfony-test  # phpunit for symfony/
+```
+
+`symfony/.env` contains the production defaults (`APP_ENV=prod`, `APP_DEBUG=0`). For local debugging, create `symfony/.env.local` with `APP_ENV=dev` and `APP_DEBUG=1`.
+
+In production, Symfony does not detect code or config changes by itself. `./bin/console projectaanvraag:cache-clear` also empties `symfony/var/cache`, so the deploy needs no extra step as long as that command runs after each release.
+
+## Code standards for `symfony/`
+
+- PHP 7.4: same restrictions as in [coding-guidelines.md](coding-guidelines.md).
+- PSR-12 (phpcs), PHPStan level 8, PHPUnit 9.
+- Namespace `App\`. Configure services in YAML with autowiring; PHP 7.4 has no attributes.

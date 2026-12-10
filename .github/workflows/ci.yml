@@ -40,3 +40,9 @@ jobs:
 
       - name: Run CI checks
         run: composer ci
+
+      - name: Install Symfony dependencies
+        run: composer install --no-progress --working-dir=symfony
+
+      - name: Run Symfony CI checks
+        run: composer ci --working-dir=symfony

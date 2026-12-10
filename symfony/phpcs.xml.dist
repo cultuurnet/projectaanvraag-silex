@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="Projectaanvraag Symfony">
+    <arg name="extensions" value="php"/>
+    <file>bin/console</file>
+    <file>config</file>
+    <file>public</file>
+    <file>src</file>
+    <file>tests</file>
+
+    <rule ref="PSR12"/>
+</ruleset>

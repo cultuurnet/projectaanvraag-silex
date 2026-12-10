@@ -6,5 +6,7 @@ parameters:
 		- src
 		- test
 		- web/index.php
+	scanFiles:
+		- symfony/src/Strangler/SymfonyRoutes.php
 	bootstrapFiles:
 		- app/ApplicationBase.php

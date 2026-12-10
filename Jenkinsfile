@@ -30,7 +30,8 @@ pipeline {
                     }
                     steps {
                         sh label: 'Install composer packages', script: 'composer install --no-dev --ignore-platform-reqs --optimize-autoloader --no-interaction'
-                        sh label: 'Archive build', script: 'tar czf build.tgz vendor'
+                        sh label: 'Install Symfony composer packages', script: 'composer install --no-dev --ignore-platform-reqs --optimize-autoloader --no-interaction --working-dir=symfony'
+                        sh label: 'Archive build', script: 'tar czf build.tgz vendor symfony/vendor'
                         stash name: 'build', includes: 'build.tgz'
                     }
                     post {

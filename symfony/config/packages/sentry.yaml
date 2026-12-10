@@ -1,0 +1,6 @@
+# The DSN and environment come from the shared config.yml (see App\Kernel), so Silex
+# and Symfony report to the same Sentry project. An empty DSN disables Sentry.
+sentry:
+    dsn: '%legacy.sentry.dsn%'
+    options:
+        environment: '%legacy.sentry.environment%'
