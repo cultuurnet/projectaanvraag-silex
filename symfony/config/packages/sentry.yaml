@@ -4,3 +4,7 @@ sentry:
     dsn: '%legacy.sentry.dsn%'
     options:
         environment: '%legacy.sentry.environment%'
+        # Expected client errors. Silex doesn't report these either.
+        ignore_exceptions:
+            - Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException
+            - Symfony\Component\HttpKernel\Exception\NotFoundHttpException

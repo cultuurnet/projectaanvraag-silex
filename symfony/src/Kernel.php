@@ -61,6 +61,28 @@ class Kernel extends BaseKernel
         $builder->setParameter('legacy.platform_host', $config['platform_host'] ?? 'http://localhost');
         $builder->setParameter('legacy.cors.origins', $config['cors']['origins'] ?? []);
         $builder->setParameter('legacy.user_roles_path', dirname($this->getProjectDir()) . '/user_roles.yml');
+        $builder->setParameter(
+            'legacy.integration_types_path',
+            dirname($this->getProjectDir()) . '/integration_types.yml'
+        );
+        $checkAccessOnPlatform = (bool) ($config['check_access_on_platform'] ?? false);
+        $builder->setParameter('legacy.check_access_on_platform', $checkAccessOnPlatform);
+
+        $database = $config['database']['default'] ?? [];
+        $builder->setParameter('legacy.database.driver', $database['driver'] ?? 'pdo_mysql');
+        $builder->setParameter('legacy.database.host', $database['host'] ?? 'localhost');
+        $builder->setParameter('legacy.database.port', $database['port'] ?? null);
+        $builder->setParameter('legacy.database.user', $database['user'] ?? null);
+        $builder->setParameter('legacy.database.password', $database['password'] ?? null);
+        $builder->setParameter('legacy.database.dbname', $database['dbname'] ?? null);
+        $builder->setParameter('legacy.database.charset', $database['charset'] ?? null);
+
+        // Silex connects without credentials, see ApplicationBase.
+        $mongodb = $config['mongodb']['default'] ?? [];
+        $builder->setParameter(
+            'legacy.mongodb.uri',
+            'mongodb://' . ($mongodb['host'] ?? 'localhost') . ':' . ($mongodb['port'] ?? 27017)
+        );
         $builder->setParameter('legacy.sentry.dsn', $config['sentry']['dsn'] ?? null);
         $builder->setParameter('legacy.sentry.environment', $config['sentry']['environment'] ?? $this->environment);
         // config.yml has no dedicated secret, so derive one from its (secret) contents.

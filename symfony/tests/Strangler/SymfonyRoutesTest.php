@@ -30,6 +30,7 @@ final class SymfonyRoutesTest extends TestCase
             'user' => ['GET', '/uitid/user'],
             'logout' => ['GET', '/uitid/logout'],
             'user preflight' => ['OPTIONS', '/uitid/user'],
+            'project' => ['GET', '/project/42'],
         ];
     }
 
@@ -50,7 +51,10 @@ final class SymfonyRoutesTest extends TestCase
             'other method' => ['POST', '/symfony/health'],
             'trailing slash' => ['GET', '/symfony/health/'],
             'prefix only' => ['GET', '/symfony/healthcheck'],
-            'not ported' => ['GET', '/project/123'],
+            'project list' => ['GET', '/project/'],
+            'project import' => ['POST', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f'],
+            'open project' => ['GET', '/project/2a6d2ab8-5c5e-4b3f-9d3e-1f0c1c2d3e4f/widget/'],
+            'project activation' => ['GET', '/project/42/activate'],
             'user with another method' => ['POST', '/uitid/user'],
             'legacy OAuth login' => ['GET', '/culturefeed/oauth/connect'],
             'root' => ['GET', '/'],

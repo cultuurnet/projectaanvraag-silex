@@ -11,6 +11,7 @@ services:
             - '../src/Kernel.php'
             - '../src/Strangler/'
             - '../src/Security/User.php'
+            - '../src/Entity/'
 
     App\Controller\:
         resource: '../src/Controller/'
@@ -23,6 +24,20 @@ services:
     App\Platform\PlatformClient:
         arguments:
             $platformClient: '@platform.client'
+
+    App\IntegrationType\IntegrationTypeStorage:
+        arguments:
+            $configFilePath: '%legacy.integration_types_path%'
+
+    App\Security\ProjectVoter:
+        arguments:
+            $checkAccessOnPlatform: '%legacy.check_access_on_platform%'
+
+    App\Widget\WidgetPageCounterInterface: '@App\Widget\MongoWidgetPageCounter'
+
+    App\Widget\MongoWidgetPageCounter:
+        arguments:
+            $uri: '%legacy.mongodb.uri%'
 
     App\User\UserRoleStorage:
         arguments:

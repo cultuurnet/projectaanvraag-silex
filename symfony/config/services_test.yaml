@@ -2,7 +2,18 @@ parameters:
     legacy.platform_host: 'https://platform.test'
     legacy.cors.origins: ['http://localhost:9000', 'https://*.example.com']
     legacy.user_roles_path: '%kernel.project_dir%/tests/Fixtures/user_roles.yml'
+    legacy.integration_types_path: '%kernel.project_dir%/tests/Fixtures/integration_types.yml'
+    legacy.check_access_on_platform: true
 
 services:
     App\Tests\Fixtures\FakePlatform:
         public: true
+
+    App\Tests\Fixtures\FakeWidgetPageCounter:
+        public: true
+
+    App\Widget\WidgetPageCounterInterface: '@App\Tests\Fixtures\FakeWidgetPageCounter'
+
+    # Expected errors in the tests would otherwise be logged to stderr.
+    logger:
+        class: Psr\Log\NullLogger
