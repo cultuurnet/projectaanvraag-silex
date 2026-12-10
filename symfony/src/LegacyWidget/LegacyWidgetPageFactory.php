@@ -14,9 +14,12 @@ final class LegacyWidgetPageFactory
 {
     private LegacyWidgetContainer $container;
 
-    public function __construct(LegacyWidgetContainer $container)
+    private WidgetPageDocumentMapper $mapper;
+
+    public function __construct(LegacyWidgetContainer $container, WidgetPageDocumentMapper $mapper)
     {
         $this->container = $container;
+        $this->mapper = $mapper;
     }
 
     public function create(WidgetPage $page): WidgetPageEntity
@@ -24,28 +27,18 @@ final class LegacyWidgetPageFactory
         /** @var WidgetPluginManager $layoutManager */
         $layoutManager = $this->container->get('widget_layout_manager');
 
-        $rows = [];
-        $storedRows = $page->get('rows');
-        foreach (is_array($storedRows) ? $storedRows : [] as $row) {
-            $row = DefaultImageSetting::convertRow(is_array($row) ? $row : []);
-            $rows[] = $layoutManager->createInstance($row['type'] ?? null, $row);
-        }
-
         $entity = new WidgetPageEntity();
-        $entity->setId($page->getId());
-        $entity->setVersion($page->get('version') === null ? null : (int) $page->string('version'));
-        $entity->setTitle($page->string('title'));
-        $entity->setRows($rows);
-        $entity->setProjectId($page->getProjectId());
-        $entity->setLanguage($page->string('language'));
-        $entity->setCss($page->string('css'));
-        $entity->setSelectedTheme($page->string('selectedTheme'));
-        $entity->setMobile($page->get('mobile') === null ? null : (bool) $page->get('mobile'));
-        $entity->setJquery($page->get('jquery') === null ? null : (bool) $page->get('jquery'));
-        if ($page->isDraft()) {
-            $entity->setAsDraft();
-        } else {
-            $entity->publish();
+        $this->mapper->hydrate($entity, $page);
+
+        // Like the Silex page_rows ODM type: no rows when the field is missing or not a list.
+        $storedRows = $page->get('rows');
+        if (is_array($storedRows)) {
+            $rows = [];
+            foreach ($storedRows as $row) {
+                $row = DefaultImageSetting::convertRow(is_array($row) ? $row : []);
+                $rows[] = $layoutManager->createInstance($row['type'] ?? null, $row);
+            }
+            $entity->setRows($rows);
         }
 
         return $entity;

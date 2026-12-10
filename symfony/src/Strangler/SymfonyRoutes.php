@@ -18,6 +18,13 @@ final class SymfonyRoutes
         'POST' => [
             // POST /project/{uuid}. The variant with a trailing slash stays on Silex.
             '#^/project/[^/]+$#',
+            '#^/widgets/api/project/[^/]+/widget-page/[^/]+/(publish|revert|upgrade)$#',
+        ],
+        'PUT' => [
+            '#^/widgets/api/project/[^/]+/widget-page$#',
+        ],
+        'DELETE' => [
+            '#^/widgets/api/project/[^/]+/widget-page/[^/]+$#',
         ],
         'GET' => [
             '#^/symfony/health$#',
@@ -26,7 +33,6 @@ final class SymfonyRoutes
             // GET /project/{id}. "/project/{uuid}/widget/" stays on Silex (it has a slash after the id).
             '#^/project/[^/]+$#',
             '#^/widgets/api/widget-types$#',
-            // The write routes on these paths (PUT, DELETE) stay on Silex.
             '#^/widgets/api/project/[^/]+/widget-page(/[^/]+)?$#',
             '#^/widgets/api/render/[^/]+/[^/]+/draft$#',
         ],

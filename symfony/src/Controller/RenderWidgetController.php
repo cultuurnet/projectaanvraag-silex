@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Project;
+use App\LegacyWidget\LegacyProjectFactory;
 use App\LegacyWidget\LegacyWidgetContainer;
 use App\LegacyWidget\LegacyWidgetPageFactory;
 use App\Widget\WidgetPage;
@@ -30,16 +31,20 @@ final class RenderWidgetController
 
     private EntityManagerInterface $entityManager;
 
+    private LegacyProjectFactory $legacyProjectFactory;
+
     public function __construct(
         WidgetPageRepositoryInterface $widgetPageRepository,
         LegacyWidgetPageFactory $widgetPageFactory,
         LegacyWidgetContainer $legacyWidgets,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
+        LegacyProjectFactory $legacyProjectFactory
     ) {
         $this->widgetPageRepository = $widgetPageRepository;
         $this->widgetPageFactory = $widgetPageFactory;
         $this->legacyWidgets = $legacyWidgets;
         $this->entityManager = $entityManager;
+        $this->legacyProjectFactory = $legacyProjectFactory;
     }
 
     /**
@@ -87,9 +92,6 @@ final class RenderWidgetController
         return $pageToLoad;
     }
 
-    /**
-     * The Silex project entity with the fields the renderer uses to choose the search API key.
-     */
     private function loadProject(string $id): LegacyProject
     {
         $project = ctype_digit($id) ? $this->entityManager->find(Project::class, (int) $id) : null;
@@ -97,19 +99,7 @@ final class RenderWidgetController
             throw new NotFoundHttpException('The project was not found');
         }
 
-        $legacyProject = new LegacyProject();
-        $legacyProject->setId((int) $project->getId());
-        $legacyProject->setStatus($project->getStatus());
-        $legacyProject->setLiveApiKeySapi3($project->getLiveApiKeySapi3());
-        $legacyProject->setTestApiKeySapi3($project->getTestApiKeySapi3());
-        if ($project->getLiveClientId() !== null) {
-            $legacyProject->setLiveClientId($project->getLiveClientId());
-        }
-        if ($project->getTestClientId() !== null) {
-            $legacyProject->setTestClientId($project->getTestClientId());
-        }
-
-        return $legacyProject;
+        return $this->legacyProjectFactory->create($project);
     }
 
     /**

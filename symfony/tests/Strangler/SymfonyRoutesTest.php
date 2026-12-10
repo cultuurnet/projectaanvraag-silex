@@ -39,6 +39,13 @@ final class SymfonyRoutesTest extends TestCase
             'widget page' => ['GET', '/widgets/api/project/42/widget-page/a1b2c3'],
             'widget page preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1b2c3', 'GET'],
             'draft widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/draft'],
+            'widget page save' => ['PUT', '/widgets/api/project/42/widget-page'],
+            'widget page save preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page', 'PUT'],
+            'widget page delete' => ['DELETE', '/widgets/api/project/42/widget-page/a1b2c3'],
+            'widget page publish' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/publish'],
+            'widget page publish preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1/publish', 'POST'],
+            'widget page revert' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/revert'],
+            'widget page upgrade' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/upgrade'],
         ];
     }
 
@@ -69,11 +76,8 @@ final class SymfonyRoutesTest extends TestCase
             'root' => ['GET', '/'],
             'empty' => ['GET', ''],
             'preflight for a method Silex handles' => ['OPTIONS', '/project/42', 'DELETE'],
-            'widget page save' => ['PUT', '/widgets/api/project/42/widget-page'],
-            'widget page save preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page', 'PUT'],
-            'widget page delete' => ['DELETE', '/widgets/api/project/42/widget-page/a1b2c3'],
-            'widget page publish' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/publish'],
-            'widget page publish preflight' => ['OPTIONS', '/widgets/api/project/42/widget-page/a1/publish', 'POST'],
+            'widget page with a trailing slash' => ['PUT', '/widgets/api/project/42/widget-page/'],
+            'other widget page action' => ['POST', '/widgets/api/project/42/widget-page/a1b2c3/copy'],
             'published widget rendering' => ['GET', '/widgets/api/render/a1b2c3/w1'],
             'detail page rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/detail'],
             'tips embed rendering' => ['GET', '/widgets/api/render/a1b2c3/w1/tips-embed/abc'],

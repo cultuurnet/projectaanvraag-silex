@@ -3,11 +3,14 @@
 namespace App\LegacyWidget;
 
 use Pimple\Container;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Gives access to the Silex widget rendering services, built on first use.
+ *
+ * Some Silex services keep the request they were created for, so the container is built again for every request.
  */
-final class LegacyWidgetContainer
+final class LegacyWidgetContainer implements ResetInterface
 {
     private LegacyWidgetContainerFactory $factory;
 
@@ -16,6 +19,11 @@ final class LegacyWidgetContainer
     public function __construct(LegacyWidgetContainerFactory $factory)
     {
         $this->factory = $factory;
+    }
+
+    public function reset(): void
+    {
+        $this->container = null;
     }
 
     /**

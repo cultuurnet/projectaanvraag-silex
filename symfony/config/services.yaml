@@ -58,6 +58,11 @@ services:
             $cacheDirectory: '%kernel.project_dir%/../cache'
             $requestContext: '@router.request_context'
 
+    App\LegacyWidget\WidgetPageWriter:
+        arguments:
+            # Where the Silex WidgetController caches the layout javascript of a page.
+            $layoutCacheDirectory: '%kernel.project_dir%/../web/widgets/layout'
+
     App\User\UserRoleStorage:
         arguments:
             $configFilePath: '%legacy.user_roles_path%'
