@@ -628,7 +628,7 @@ class TwigPreprocessor
             if ($bookingInfo) {
                 $variables['booking_info']['url'] = [
                     'url' => $bookingInfo->getUrl(),
-                    'label' => $this->getLinkText($bookingInfo, $event, $langcode),
+                    'label' => $this->getLinkText($event, $langcode),
                 ];
             }
         } else {
@@ -657,7 +657,6 @@ class TwigPreprocessor
             }
 
             $bookingDates[] = [
-                'link_text' => $this->getLinkText($bookingInfo, $event, $langcode),
                 'date' => $this->formatLocalDateRange($subEvent, $langcode),
                 'url' => $bookingInfo->getUrl(),
             ];
@@ -667,16 +666,17 @@ class TwigPreprocessor
             return;
         }
 
+        $linkText = $this->getLinkText($event, $langcode);
         $urls = array_unique(array_column($bookingDates, 'url'));
         $everyDateHasTheSameUrl = count($urls) === 1 && count($bookingDates) === $availableDates;
         if ($everyDateHasTheSameUrl) {
             $variables['booking_info']['url'] = [
                 'url' => $bookingDates[0]['url'],
-                'label' => $bookingDates[0]['link_text'],
+                'label' => $linkText,
             ];
         } else {
             $variables['booking_info']['booking_dates'] = [
-                'link_texts' => array_values(array_unique(array_column($bookingDates, 'link_text'))),
+                'link_text' => $linkText,
                 'dates' => $bookingDates,
             ];
         }
@@ -689,9 +689,10 @@ class TwigPreprocessor
         return $bookingInfo && $bookingInfo->getUrl() ? $bookingInfo : null;
     }
 
-    private function getLinkText(BookingInfo $bookingInfo, Event $event, string $langcode): string
+    private function getLinkText(Event $event, string $langcode): string
     {
-        $linkText = $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage());
+        $bookingInfo = $event->getBookingInfo();
+        $linkText = $bookingInfo ? $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage()) : '';
 
         return $linkText ?: $this->translateLabel('event_booking_link', 'messages', $langcode);
     }
