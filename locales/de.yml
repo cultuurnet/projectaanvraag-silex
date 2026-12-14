@@ -55,7 +55,7 @@ event_detail_show_all_dates: Alle Daten anzeigen
 event_detail_show_less_dates: Weniger Daten anzeigen
 event_price_free: frei
 event_for_available_dates: für verfügbare Termine
-event_waiting_list_intro: "Tragen Sie sich in die <strong>Warteliste</strong> ein für:"
+event_waiting_list_intro: "<strong>Warteliste</strong> für:"
 event_booking_dates_for: "für:"
 event_or: "oder"
 event_booking_link: Plätze reservieren
