@@ -86,9 +86,12 @@ window.CultuurnetWidgets = window.CultuurnetWidgets || { behaviors: {} };
         title.scrollIntoView(true);
 
         if (document.readyState !== 'complete') {
+            var scrolledTo = window.pageYOffset;
             window.addEventListener('load', function() {
-                title.scrollIntoView(true);
-            });
+                if (window.pageYOffset === scrolledTo) {
+                    title.scrollIntoView(true);
+                }
+            }, { once: true });
         }
     }
 
