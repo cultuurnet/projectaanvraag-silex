@@ -182,6 +182,60 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         $this->assertArrayNotHasKey('booking_dates', $variables['booking_info']);
     }
 
+    public function testCardShowsOnlyTheFirstDateLinkWithoutDates()
+    {
+        $subEvents = [
+            $this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null),
+            $this->withBookingUrl($this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null), 'https://tickets-2.example'),
+            $this->withBookingUrl($this->createSubEvent('2026-07-20T00:00', '2026-07-20T23:59', 'Unavailable', 'https://waitinglist.example'), 'https://tickets-3.example'),
+        ];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => ['url' => 'https://tickets-2.example', 'label' => 'Reserveer plaatsen']], $variables['booking_info']);
+    }
+
+    public function testCardSkipsSoldOutDates()
+    {
+        $subEvents = [
+            $this->withBookingUrl($this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Unavailable', null), 'https://tickets-1.example'),
+            $this->withBookingUrl($this->createSubEvent('2026-07-13T00:00', '2026-07-13T23:59', 'Available', null), 'https://tickets-2.example'),
+        ];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertSame('https://tickets-2.example', $variables['booking_info']['url']['url']);
+    }
+
+    public function testCardFallsBackToTheEventLink()
+    {
+        $subEvents = [$this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null)];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => 'https://tickets.example', 'label' => 'Reserveer plaatsen'], $variables['booking_info']['url']);
+    }
+
+    public function testCardShowsNoLinkWhenThereIsNone()
+    {
+        $bookingInfo = new BookingInfo();
+        $bookingInfo->setPhone('012 34 56 78');
+        $event = new Event();
+        $event->setBookingInfo($bookingInfo);
+        $event->setSubEvents([$this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null)]);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertSame(['phone' => '012 34 56 78'], $variables['booking_info']);
+    }
+
     /**
      * @dataProvider dateProvider
      */

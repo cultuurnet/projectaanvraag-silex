@@ -8,7 +8,6 @@ use CultuurNet\ProjectAanvraag\Widget\Translation\Service\FilterForKeyWithFallba
 use CultuurNet\ProjectAanvraag\Curatoren\CuratorenClient;
 use CultuurNet\ProjectAanvraag\Uitpas\UitpasClient;
 use CultuurNet\ProjectAanvraag\Widget\AgeFilter\AgeFilterSelection;
-use CultuurNet\SearchV3\ValueObjects\BookingInfo;
 use CultuurNet\SearchV3\ValueObjects\CalendarSummaryFormat;
 use CultuurNet\SearchV3\ValueObjects\CalendarSummaryLanguage;
 use CultuurNet\SearchV3\ValueObjects\Event;
@@ -283,8 +282,9 @@ class TwigPreprocessor
             $this->preprocessPriceInfo($event, $variables, $langcode);
         }
 
-        if (!empty($settings['reservation_information'])) {
-            $this->preprocessBookingInfo($event, $langcode, $variables);
+        $reservationInformation = $settings['reservation_information'] ?? null;
+        if (is_array($reservationInformation) && !empty($reservationInformation['enabled'])) {
+            $this->preprocessBookingCardInfo($event, $langcode, $variables);
         }
 
         if (!empty($settings['editorial_label']) && $settings['editorial_label']['enabled']) {
@@ -607,38 +607,75 @@ class TwigPreprocessor
      * Preprocess the booking information.
      *
      * @param Event $event
+     * @param string $langcode
      * @param $variables
      */
     public function preprocessBookingInfo(Event $event, string $langcode, &$variables)
     {
-        // Booking information.
-        $variables['booking_info'] = [];
-        $bookingInfo = $event->getBookingInfo();
-        if ($bookingInfo) {
-            if ($bookingInfo->getEmail()) {
-                $variables['booking_info']['email'] = $bookingInfo->getEmail();
-            }
-            if ($bookingInfo->getPhone()) {
-                $variables['booking_info']['phone'] = $bookingInfo->getPhone();
-            }
-        }
+        $this->preprocessBookingContactInfo($event, $variables);
 
         if (empty($event->getSubEvents())) {
-            $bookingInfo = $this->getBookingInfoWithUrl($event);
-            if ($bookingInfo) {
-                $variables['booking_info']['url'] = [
-                    'url' => $bookingInfo->getUrl(),
-                    'label' => $this->getLinkText($event, $langcode),
-                ];
-            }
-        } else {
-            $this->preprocessBookingDates($event, $langcode, $variables);
+            $this->setBookingUrl($this->getBookingUrl($event), $event, $langcode, $variables);
+            return;
         }
+
+        $this->preprocessBookingDates($event, $langcode, $variables);
 
         $waitingLists = $this->getWaitingLists($event, $langcode);
         if (!empty($waitingLists)) {
             $variables['booking_info']['waiting_lists'] = $waitingLists;
         }
+    }
+
+    public function preprocessBookingCardInfo(Event $event, string $langcode, array &$variables): void
+    {
+        $this->preprocessBookingContactInfo($event, $variables);
+        $url = $this->getFirstSubEventBookingUrl($event) ?? $this->getBookingUrl($event);
+        $this->setBookingUrl($url, $event, $langcode, $variables);
+    }
+
+    private function getFirstSubEventBookingUrl(Event $event): ?string
+    {
+        foreach ($event->getSubEvents() ?? [] as $subEvent) {
+            if ($this->isSoldOut($subEvent)) {
+                continue;
+            }
+
+            $url = $this->getBookingUrl($subEvent);
+            if ($url) {
+                return $url;
+            }
+        }
+
+        return null;
+    }
+
+    private function preprocessBookingContactInfo(Event $event, array &$variables): void
+    {
+        $variables['booking_info'] = [];
+        $bookingInfo = $event->getBookingInfo();
+        if (!$bookingInfo) {
+            return;
+        }
+
+        if ($bookingInfo->getEmail()) {
+            $variables['booking_info']['email'] = $bookingInfo->getEmail();
+        }
+        if ($bookingInfo->getPhone()) {
+            $variables['booking_info']['phone'] = $bookingInfo->getPhone();
+        }
+    }
+
+    private function setBookingUrl(?string $url, Event $event, string $langcode, array &$variables): void
+    {
+        if (!$url) {
+            return;
+        }
+
+        $variables['booking_info']['url'] = [
+            'url' => $url,
+            'label' => $this->getLinkText($event, $langcode),
+        ];
     }
 
     private function preprocessBookingDates(Event $event, string $langcode, array &$variables): void
@@ -651,14 +688,14 @@ class TwigPreprocessor
             }
             $availableDates++;
 
-            $bookingInfo = $this->getBookingInfoWithUrl($subEvent) ?? $this->getBookingInfoWithUrl($event);
-            if (!$bookingInfo) {
+            $url = $this->getBookingUrl($subEvent) ?? $this->getBookingUrl($event);
+            if (!$url) {
                 continue;
             }
 
             $bookingDates[] = [
                 'date' => $this->formatLocalDateRange($subEvent, $langcode),
-                'url' => $bookingInfo->getUrl(),
+                'url' => $url,
             ];
         }
 
@@ -666,27 +703,24 @@ class TwigPreprocessor
             return;
         }
 
-        $linkText = $this->getLinkText($event, $langcode);
         $urls = array_unique(array_column($bookingDates, 'url'));
         $everyDateHasTheSameUrl = count($urls) === 1 && count($bookingDates) === $availableDates;
         if ($everyDateHasTheSameUrl) {
-            $variables['booking_info']['url'] = [
-                'url' => $bookingDates[0]['url'],
-                'label' => $linkText,
-            ];
-        } else {
-            $variables['booking_info']['booking_dates'] = [
-                'link_text' => $linkText,
-                'dates' => $bookingDates,
-            ];
+            $this->setBookingUrl($bookingDates[0]['url'], $event, $langcode, $variables);
+            return;
         }
+
+        $variables['booking_info']['booking_dates'] = [
+            'link_text' => $this->getLinkText($event, $langcode),
+            'dates' => $bookingDates,
+        ];
     }
 
-    private function getBookingInfoWithUrl(Event $event): ?BookingInfo
+    private function getBookingUrl(Event $event): ?string
     {
         $bookingInfo = $event->getBookingInfo();
 
-        return $bookingInfo && $bookingInfo->getUrl() ? $bookingInfo : null;
+        return $bookingInfo && $bookingInfo->getUrl() ? $bookingInfo->getUrl() : null;
     }
 
     private function getLinkText(Event $event, string $langcode): string
