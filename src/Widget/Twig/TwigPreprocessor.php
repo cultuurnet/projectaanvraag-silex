@@ -630,18 +630,32 @@ class TwigPreprocessor
     public function preprocessBookingCardInfo(Event $event, string $langcode, array &$variables): void
     {
         $this->preprocessBookingContactInfo($event, $variables);
-        $url = $this->getFirstSubEventBookingUrl($event) ?? $this->getBookingUrl($event);
+
+        $availableSubEvents = $this->getAvailableSubEvents($event);
+        if (!empty($event->getSubEvents()) && empty($availableSubEvents)) {
+            return;
+        }
+
+        $url = $this->getFirstBookingUrl($availableSubEvents) ?? $this->getBookingUrl($event);
         $this->setBookingUrl($url, $event, $langcode, $variables);
     }
 
-    private function getFirstSubEventBookingUrl(Event $event): ?string
+    private function getAvailableSubEvents(Event $event): array
     {
+        $availableSubEvents = [];
         foreach ($event->getSubEvents() ?? [] as $subEvent) {
-            if ($this->isSoldOut($subEvent)) {
-                continue;
+            if (!$this->isSoldOut($subEvent)) {
+                $availableSubEvents[] = $subEvent;
             }
+        }
 
-            $url = $this->getBookingUrl($subEvent);
+        return $availableSubEvents;
+    }
+
+    private function getFirstBookingUrl(array $events): ?string
+    {
+        foreach ($events as $event) {
+            $url = $this->getBookingUrl($event);
             if ($url) {
                 return $url;
             }
@@ -680,14 +694,9 @@ class TwigPreprocessor
 
     private function preprocessBookingDates(Event $event, string $langcode, array &$variables): void
     {
-        $availableDates = 0;
+        $availableSubEvents = $this->getAvailableSubEvents($event);
         $bookingDates = [];
-        foreach ($event->getSubEvents() as $subEvent) {
-            if ($this->isSoldOut($subEvent)) {
-                continue;
-            }
-            $availableDates++;
-
+        foreach ($availableSubEvents as $subEvent) {
             $url = $this->getBookingUrl($subEvent) ?? $this->getBookingUrl($event);
             if (!$url) {
                 continue;
@@ -704,7 +713,7 @@ class TwigPreprocessor
         }
 
         $urls = array_unique(array_column($bookingDates, 'url'));
-        $everyDateHasTheSameUrl = count($urls) === 1 && count($bookingDates) === $availableDates;
+        $everyDateHasTheSameUrl = count($urls) === 1 && count($bookingDates) === count($availableSubEvents);
         if ($everyDateHasTheSameUrl) {
             $this->setBookingUrl($bookingDates[0]['url'], $event, $langcode, $variables);
             return;

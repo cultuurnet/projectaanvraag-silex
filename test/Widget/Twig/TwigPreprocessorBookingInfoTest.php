@@ -211,6 +211,27 @@ class TwigPreprocessorBookingInfoTest extends TestCase
         $this->assertSame('https://tickets-2.example', $variables['booking_info']['url']['url']);
     }
 
+    public function testCardShowsNoLinkWhenEveryDateIsSoldOut()
+    {
+        $subEvents = [$this->withBookingUrl($this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Unavailable', null), 'https://tickets-1.example')];
+        $event = $this->createEvent($subEvents);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertArrayNotHasKey('url', $variables['booking_info']);
+    }
+
+    public function testCardShowsTheEventLinkWhenTheEventHasNoDates()
+    {
+        $event = $this->createEvent([]);
+
+        $variables = [];
+        $this->twigPreprocessor->preprocessBookingCardInfo($event, 'nl', $variables);
+
+        $this->assertSame(['url' => 'https://tickets.example', 'label' => 'Reserveer plaatsen'], $variables['booking_info']['url']);
+    }
+
     public function testCardFallsBackToTheEventLink()
     {
         $subEvents = [$this->createSubEvent('2026-07-06T00:00', '2026-07-06T23:59', 'Available', null)];
