@@ -145,6 +145,7 @@ class Renderer implements RendererInterface
 
         $this->attachCss(WWW_ROOT . '/assets/css/cn_widget_styling.css');
         $this->attachJavascript(WWW_ROOT . '/assets/js/widgets/core/widgets.js');
+        $this->attachJavascript(WWW_ROOT . '/assets/js/widgets/core/feature-flags.js');
         $this->attachJavascript(WWW_ROOT . '/assets/js/widgets/core/settings-loader.js');
         $this->attachJavascript(WWW_ROOT . '/assets/js/widgets/core/placeholder-load.js');
         $this->attachJavascript(WWW_ROOT . '/assets/js/widgets/core/tracking.js');
