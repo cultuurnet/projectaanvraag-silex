@@ -84,14 +84,19 @@ window.CultuurnetWidgets = window.CultuurnetWidgets || { behaviors: {} };
         }
 
         title.scrollIntoView(true);
+        var scrolledTo = window.pageYOffset;
+
+        function scrollAgain() {
+            if (window.pageYOffset === scrolledTo) {
+                title.scrollIntoView(true);
+                scrolledTo = window.pageYOffset;
+            }
+        }
+
+        window.addEventListener('widget:tipResultsLoaded', scrollAgain);
 
         if (document.readyState !== 'complete') {
-            var scrolledTo = window.pageYOffset;
-            window.addEventListener('load', function() {
-                if (window.pageYOffset === scrolledTo) {
-                    title.scrollIntoView(true);
-                }
-            }, { once: true });
+            window.addEventListener('load', scrollAgain, { once: true });
         }
     }
 
