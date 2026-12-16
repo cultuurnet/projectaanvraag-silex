@@ -282,8 +282,9 @@ class TwigPreprocessor
             $this->preprocessPriceInfo($event, $variables, $langcode);
         }
 
-        if (!empty($settings['reservation_information'])) {
-            $this->preprocessBookingInfo($event, $langcode, $variables);
+        $reservationInformation = $settings['reservation_information'] ?? null;
+        if (is_array($reservationInformation) && !empty($reservationInformation['enabled'])) {
+            $this->preprocessBookingCardInfo($event, $langcode, $variables);
         }
 
         if (!empty($settings['editorial_label']) && $settings['editorial_label']['enabled']) {
@@ -606,28 +607,165 @@ class TwigPreprocessor
      * Preprocess the booking information.
      *
      * @param Event $event
+     * @param string $langcode
      * @param $variables
      */
     public function preprocessBookingInfo(Event $event, string $langcode, &$variables)
     {
-        // Booking information.
-        $variables['booking_info'] = [];
-        if ($event->getBookingInfo()) {
-            $bookingInfo = $event->getBookingInfo();
-            $variables['booking_info'] = [];
-            if ($bookingInfo->getEmail()) {
-                $variables['booking_info']['email'] = $bookingInfo->getEmail();
-            }
-            if ($bookingInfo->getPhone()) {
-                $variables['booking_info']['phone'] = $bookingInfo->getPhone();
-            }
-            if ($bookingInfo->getUrl()) {
-                $variables['booking_info']['url'] = [
-                   'url' => $bookingInfo->getUrl(),
-                   'label' => ($this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode) !== '') ? $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage()) : $bookingInfo->getUrl(),
-                ];
+        $this->preprocessBookingContactInfo($event, $variables);
+
+        if (empty($event->getSubEvents())) {
+            $this->setBookingUrl($this->getBookingUrl($event), $event, $langcode, $variables);
+            return;
+        }
+
+        $this->preprocessBookingDates($event, $langcode, $variables);
+
+        $waitingLists = $this->getWaitingLists($event, $langcode);
+        if (!empty($waitingLists)) {
+            $variables['booking_info']['waiting_lists'] = $waitingLists;
+        }
+    }
+
+    public function preprocessBookingCardInfo(Event $event, string $langcode, array &$variables): void
+    {
+        $this->preprocessBookingContactInfo($event, $variables);
+
+        $availableSubEvents = $this->getAvailableSubEvents($event);
+        if (!empty($event->getSubEvents()) && empty($availableSubEvents)) {
+            return;
+        }
+
+        $url = $this->getFirstBookingUrl($availableSubEvents) ?? $this->getBookingUrl($event);
+        $this->setBookingUrl($url, $event, $langcode, $variables);
+    }
+
+    private function getAvailableSubEvents(Event $event): array
+    {
+        $availableSubEvents = [];
+        foreach ($event->getSubEvents() ?? [] as $subEvent) {
+            if (!$this->isSoldOut($subEvent)) {
+                $availableSubEvents[] = $subEvent;
             }
         }
+
+        return $availableSubEvents;
+    }
+
+    private function getFirstBookingUrl(array $events): ?string
+    {
+        foreach ($events as $event) {
+            $url = $this->getBookingUrl($event);
+            if ($url) {
+                return $url;
+            }
+        }
+
+        return null;
+    }
+
+    private function preprocessBookingContactInfo(Event $event, array &$variables): void
+    {
+        $variables['booking_info'] = [];
+        $bookingInfo = $event->getBookingInfo();
+        if (!$bookingInfo) {
+            return;
+        }
+
+        if ($bookingInfo->getEmail()) {
+            $variables['booking_info']['email'] = $bookingInfo->getEmail();
+        }
+        if ($bookingInfo->getPhone()) {
+            $variables['booking_info']['phone'] = $bookingInfo->getPhone();
+        }
+    }
+
+    private function setBookingUrl(?string $url, Event $event, string $langcode, array &$variables): void
+    {
+        if (!$url) {
+            return;
+        }
+
+        $variables['booking_info']['url'] = [
+            'url' => $url,
+            'label' => $this->getLinkText($event, $langcode),
+        ];
+    }
+
+    private function preprocessBookingDates(Event $event, string $langcode, array &$variables): void
+    {
+        $availableSubEvents = $this->getAvailableSubEvents($event);
+        $bookingDates = [];
+        foreach ($availableSubEvents as $subEvent) {
+            $url = $this->getBookingUrl($subEvent) ?? $this->getBookingUrl($event);
+            if (!$url) {
+                continue;
+            }
+
+            $bookingDates[] = [
+                'date' => $this->formatLocalDateRange($subEvent, $langcode),
+                'url' => $url,
+            ];
+        }
+
+        if (empty($bookingDates)) {
+            return;
+        }
+
+        $urls = array_unique(array_column($bookingDates, 'url'));
+        $everyDateHasTheSameUrl = count($urls) === 1 && count($bookingDates) === count($availableSubEvents);
+        if ($everyDateHasTheSameUrl) {
+            $this->setBookingUrl($bookingDates[0]['url'], $event, $langcode, $variables);
+            return;
+        }
+
+        $variables['booking_info']['booking_dates'] = [
+            'link_text' => $this->getLinkText($event, $langcode),
+            'dates' => $bookingDates,
+        ];
+    }
+
+    private function getBookingUrl(Event $event): ?string
+    {
+        $bookingInfo = $event->getBookingInfo();
+
+        return $bookingInfo && $bookingInfo->getUrl() ? $bookingInfo->getUrl() : null;
+    }
+
+    private function getLinkText(Event $event, string $langcode): string
+    {
+        $bookingInfo = $event->getBookingInfo();
+        $linkText = $bookingInfo ? $this->translateStringWithFallback($bookingInfo->getUrlLabel(), $langcode, $event->getMainLanguage()) : '';
+
+        return $linkText ?: $this->translateLabel('event_booking_link', 'messages', $langcode);
+    }
+
+    private function getWaitingLists(Event $event, string $langcode): array
+    {
+        $waitingLists = [];
+        foreach ($event->getSubEvents() as $subEvent) {
+            if (!$this->isSoldOut($subEvent)) {
+                continue;
+            }
+
+            $waitingListUrl = $subEvent->getBookingAvailability()->getWaitingListUrl();
+            if (!$waitingListUrl) {
+                continue;
+            }
+
+            $waitingLists[] = [
+                'date' => $this->formatLocalDateRange($subEvent, $langcode),
+                'url' => $waitingListUrl,
+            ];
+        }
+
+        return $waitingLists;
+    }
+
+    private function isSoldOut(Event $event): bool
+    {
+        return $event->getBookingAvailability() !== null
+            && $event->getBookingAvailability()->getType() === 'Unavailable';
     }
 
     /**
@@ -1116,6 +1254,54 @@ class TwigPreprocessor
     private function formatLocalTime(\DateTime $date): string
     {
         return (clone $date)->setTimezone(new \DateTimeZone('Europe/Brussels'))->format('H:i');
+    }
+
+    private function formatLocalDate(\DateTime $date, string $langcode): string
+    {
+        $localDate = (clone $date)->setTimezone(new \DateTimeZone('Europe/Brussels'));
+        $weekday = $this->translateLabel(strtolower($localDate->format('l')), 'when', $langcode);
+        $month = $this->translateLabel(strtolower($localDate->format('F')), 'when', $langcode);
+
+        return $weekday . ' ' . $localDate->format('j') . ' ' . $month . ' ' . $localDate->format('Y');
+    }
+
+    private function formatLocalDateRange(Event $subEvent, string $langcode): string
+    {
+        $startDate = $this->formatLocalDate($subEvent->getStartDate(), $langcode);
+        $endDate = $this->formatLocalDate($subEvent->getEndDate(), $langcode);
+        $startTime = $this->formatLocalTime($subEvent->getStartDate());
+        $endTime = $this->formatLocalTime($subEvent->getEndDate());
+        $isWholeDay = $startTime === '00:00' && $endTime === '23:59';
+        $isOneDay = $startDate === $endDate;
+
+        if ($isOneDay && $isWholeDay) {
+            return $startDate;
+        }
+
+        if ($isOneDay) {
+            return $startDate . ' ' . $this->translateLabel('time_range', 'when', $langcode, ['%start%' => $startTime, '%end%' => $endTime]);
+        }
+
+        if (!$isWholeDay) {
+            $startDate = $this->translateLabel('date_at_time', 'when', $langcode, ['%date%' => $startDate, '%time%' => $startTime]);
+            $endDate = $this->translateLabel('date_at_time', 'when', $langcode, ['%date%' => $endDate, '%time%' => $endTime]);
+        }
+
+        $dates = [
+            '%start%' => $this->lowercaseWeekday($startDate, $langcode),
+            '%end%' => $this->lowercaseWeekday($endDate, $langcode),
+        ];
+
+        return $this->translateLabel('date_range', 'when', $langcode, $dates);
+    }
+
+    private function lowercaseWeekday(string $date, string $langcode): string
+    {
+        if (!in_array($langcode, ['nl', 'fr'])) {
+            return $date;
+        }
+
+        return mb_strtolower(mb_substr($date, 0, 1)) . mb_substr($date, 1);
     }
 
     private function formatLocalWeekday(\DateTime $date, string $langcode): string
