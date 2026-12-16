@@ -50,6 +50,7 @@ window.CultuurnetWidgets = window.CultuurnetWidgets || { behaviors: {} };
                                 var eventDetailLoaded = new Event('widget:eventDetailLoaded');
                                 window.dispatchEvent(eventDetailLoaded);
                                 CultuurnetWidgets.attachBehaviors($placeholder, widgetPageId);
+                                scrollToDetail($placeholder);
                             });
                         }
                         else {
@@ -75,5 +76,28 @@ window.CultuurnetWidgets = window.CultuurnetWidgets || { behaviors: {} };
 
 
     };
+
+    function scrollToDetail($container) {
+        var title = $container.find('.cnw_page-title').get(0);
+        if (!title || window.location.hash || !CultuurnetWidgets.isFeatureFlagEnabled(CultuurnetWidgets.FeatureFlags.AUTO_SCROLL)) {
+            return;
+        }
+
+        title.scrollIntoView(true);
+        var scrolledTo = window.pageYOffset;
+
+        function scrollAgain() {
+            if (window.pageYOffset === scrolledTo) {
+                title.scrollIntoView(true);
+                scrolledTo = window.pageYOffset;
+            }
+        }
+
+        window.addEventListener('widget:tipResultsLoaded', scrollAgain);
+
+        if (document.readyState !== 'complete') {
+            window.addEventListener('load', scrollAgain, { once: true });
+        }
+    }
 
 })(CultuurnetWidgets);
