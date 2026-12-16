@@ -15965,6 +15965,7 @@ input:checked + .cnw_date-picker-day-label {
 }
 
 .cnw_searchresult-detail ul.cnw_searchresult-detail-booking-info,
+.cnw_searchresult-detail .cnw_searchresult-detail-date-links ul,
 .cnw_searchresult-detail ul.cnw-event-date-info {
   margin: 0;
   padding: 0;
@@ -16098,6 +16099,10 @@ html .cnw_searchresult-price-info p {
 
 html .cnw_searchresult-detail-booking-info p {
   margin-bottom: 0;
+}
+
+.cnw_searchresult-detail-booking-info .cnw_searchresult-detail-date-links {
+  margin-top: 1em;
 }
 
 /* styling for article links */
